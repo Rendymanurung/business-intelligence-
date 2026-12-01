@@ -20,19 +20,6 @@ const REGION_LABELS = {
   },
 };
 
-const PRESETS = {
-  id: [
-    { id: "peak_era", label: "Puncak Industri (2006-2011)" },
-    { id: "japan_focus", label: "Pasar Dominan Jepang" },
-    { id: "classic_era", label: "Era Klasik (1980-1995)" },
-  ],
-  en: [
-    { id: "peak_era", label: "Industry Peak (2006-2011)" },
-    { id: "japan_focus", label: "Japan Dominant Market" },
-    { id: "classic_era", label: "Classic Era (1980-1995)" },
-  ],
-};
-
 export default function FilterBar() {
   const {
     decades,
@@ -67,14 +54,12 @@ export default function FilterBar() {
     activeFilters,
     hasActiveFilters,
     resetFilters,
-    applyPreset,
     language,
   } = useFilters();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const isEn = language === "en";
   const regionMap = REGION_LABELS[language] || REGION_LABELS.id;
-  const presetList = PRESETS[language] || PRESETS.id;
 
   return (
     <section
@@ -319,49 +304,27 @@ export default function FilterBar() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div
-            className="flex flex-wrap items-center gap-1.5"
-            role="group"
-            aria-label={isEn ? "Quick analysis presets" : "Preset skenario analisis"}
-          >
-            <span className="font-fell text-xs font-medium text-[var(--text-muted)] mr-1">
-              {isEn ? "Quick scenarios:" : "Skenario cepat:"}
+        {hasActiveFilters && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span className="font-fell text-xs font-medium text-[var(--text-muted)]">
+              {isEn ? "Active:" : "Aktif:"}
             </span>
-            {presetList.map((preset) => (
+            {activeFilters.map((filter) => (
               <button
-                key={preset.id}
+                key={filter.key}
                 type="button"
-                onClick={() => applyPreset(preset.id)}
-                className="min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-muted)] border border-[var(--border-control)] rounded-md hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] transition-colors"
+                onClick={filter.clear || filter.onClear}
+                aria-label={`${isEn ? "Remove filter" : "Hapus filter"} ${filter.label} ${filter.value}`}
+                className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] transition-colors"
               >
-                {preset.label}
+                <span>
+                  {filter.label}: {filter.value}
+                </span>
+                <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </button>
             ))}
           </div>
-
-          {hasActiveFilters && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-fell text-xs font-medium text-[var(--text-muted)]">
-                {isEn ? "Active:" : "Aktif:"}
-              </span>
-              {activeFilters.map((filter) => (
-                <button
-                  key={filter.key}
-                  type="button"
-                  onClick={filter.clear || filter.onClear}
-                  aria-label={`${isEn ? "Remove filter" : "Hapus filter"} ${filter.label} ${filter.value}`}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] transition-colors"
-                >
-                  <span>
-                    {filter.label}: {filter.value}
-                  </span>
-                  <X className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </section>
   );

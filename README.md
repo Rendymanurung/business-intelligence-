@@ -17,7 +17,7 @@ Dashboard analitik interaktif berbasis React, Vite, Tailwind CSS, dan Recharts u
    - `src/utils/exportChart.js`: mengekspor grafik SVG Recharts menjadi berkas PNG 2x siap presentasi (`exportChartAsPng`) lengkap dengan resolusi variabel tema aktif.
    - `src/utils/i18n.js`: kamus label antarmuka dwibahasa (`id` / `en`).
 4. **Komponen Antarmuka Modular (`src/components/`)**
-   - `layout/Header.jsx`, `layout/FilterBar.jsx`, `layout/MultiSelectFilter.jsx`, & `layout/SectionNav.jsx`: header dengan pengalih tema Gelap/Terang dan bahasa `ID/EN`, grid filter responsif 2-baris tanpa desak-desakan, popover multi-select aksesibel dengan pencarian internal, dan navigasi seksi serta tombol kembali ke atas.
+   - `layout/Header.jsx`, `layout/SettingsDrawer.jsx`, `layout/FilterBar.jsx`, `layout/MultiSelectFilter.jsx`, & `layout/SectionNav.jsx`: header ringkas dengan pemicu drawer `Setting` geser kanan-ke-kiri (`ID/EN`, tema Gelap/Terang, salin tautan, cetak PDF), grid filter responsif 2-baris, popover multi-select dengan pencarian internal, dan navigasi seksi serta tombol kembali ke atas.
    - `kpi/KpiSection.jsx`: 4 kartu KPI dinamis dengan delta periode dan komposisi proporsi regional.
    - `charts/`: `SalesTrendChart.jsx`, `PlatformShareChart.jsx`, `GenreSalesChart.jsx`, `PublisherPerformanceChart.jsx`, `PlatformTopChart.jsx`, dan `TopHitsParetoCard.jsx`, masing-masing dengan `ChartTooltip.jsx`, `ChartCard.jsx` (termasuk tombol ekspor PNG), dan insight callout dinamis.
    - `compare/ComparisonPanel.jsx`: studio komparasi berdampingan **A vs B** lintas dimensi (`Platform_Family`, `Platform`, `Genre`, `Publisher`, `Decade`) dengan KPI selisih, grafik batang regional, dan lintasan tren tahunan.
@@ -50,11 +50,11 @@ python scripts/prepare_dataset.py
 ## Fitur Interaktif
 
 - **Navigasi Seksi & Tampilan Fokus**: tab `Semua Seksi`, `01-02 Ringkasan & Tren`, `03-04 Segmen & Konsol`, `Komparasi A vs B`, dan `05 Tabel Data`, dilengkapi tautan lompat seksi dan tombol `Ke Atas`.
-- **Tema Gelap/Terang, Bahasa ID/EN, & Mode Cetak Kontras Tinggi**: pengalih tema Dark QuestUI vs Light Warm Parchment, bahasa Indonesia/Inggris, serta stylesheet `@media print` khusus kertas terang yang memastikan teks dan label SVG tetap terbaca tajam saat dicetak ke PDF.
+- **Panel Setting Geser (`SettingsDrawer`) & Mode Cetak Kontras Tinggi**: pengalih bahasa `ID / EN`, tema Gelap/Terang, salin tautan filter URL (`Salin Tautan`), serta cetak PDF (`Cetak / PDF` dengan `@media print` kertas terang) dikelompokkan di drawer `Setting` yang bergeser dari sisi kanan layar.
 - **Filter Grid Multi-Select & Rentang Tahun**: Dekade (`1980s-2010s`), Rentang Tahun (`Dari Tahun - Sampai Tahun`), Multi-Select Genre, Multi-Select Platform (`31 platform` dengan kotak cari), Multi-Select Ekosistem (`6 keluarga konsol`), Multi-Select Publisher (`Top 30` dengan kotak cari), Wilayah Dominan (`NA`, `EU`, `JP`, `Other`), Tier Pareto, serta kotak pencarian ber-debounce (`180ms`).
 - **Studio Komparasi Berdampingan (A vs B)**: membandingkan dua entitas pilihan (misalnya `Sony vs Nintendo`, `PS2 vs X360`, atau `2000s vs 2010s`) berdasarkan data penuh maupun data terfilter.
 - **6 Modul Visualisasi Analitik, Cross-Filtering, & Ekspor PNG**: seluruh grafik mendukung ekspor langsung ke gambar `.png`, disertai cross-filter klik langsung termasuk pada 4 tier komersial Pareto (`> 5 jt`, `1 - 5 jt`, `0,25 - 1 jt`, `< 0,25 jt`).
-- **Sinkronisasi URL & Preset Skenario**: kondisi filter tersimpan otomatis di parameter query URL (`Salin Tautan`), dilengkapi 3 tombol skenario cepat presentasi (`Puncak Industri 2006-2011`, `Pasar Dominan Jepang`, `Era Klasik 1980-1995`).
+- **Sinkronisasi URL**: kondisi filter tersimpan otomatis di parameter query URL yang dapat langsung dibagikan lewat tombol `Salin Tautan` di panel Setting.
 - **Rollup Multi-Platform & Drill-Down Modal**: tabel mendukung mode `Per Rilis` dan `Per Judul (Rollup)` (`11.357` judul unik) serta klik judul untuk membuka modal rincian penjualan lintas konsol, ditambah lompat halaman langsung dan Export Filtered CSV.
 - **Font Lokal & Code-Splitting**: font `IM Fell English` dan `Fira Code` dibundel offline melalui `@fontsource`, disertai pemecahan chunk vendor Vite dan lazy-loading untuk panel komparasi, tabel, serta modal.
 
