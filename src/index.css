@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #1a0f0a;
+  --bg-surface: #2c1a10;
+  --bg-elevated: #3d2517;
+  --bg-inset: #1a0f0a;
+  --bg-sticky: rgba(61, 37, 23, 0.96);
+  --bg-header-sort: #22140d;
+  --text-primary: #f5e6d3;
+  --text-muted: #bfa98a;
+  --border-subtle: #5c3d2e;
+  --border-divider: #3d2517;
+  --border-control: #8b6f56;
+  --accent-gold: #ca8a04;
+  --accent-gold-hover: #b8780a;
+  --accent-gold-text: #daa520;
+  --accent-gold-ink: #1a0f0a;
+  --accent-purple-fill: #581c87;
+  --accent-purple-text: #c084fc;
+  --accent-green-text: #22c55e;
+  --accent-red-text: #f87171;
+  --chart-gold: #ca8a04;
+  --chart-purple: #a855f7;
+  --chart-red: #ef4444;
+  --chart-green: #22c55e;
+  --chart-neutral: #bfa98a;
+  --chart-muted: #8b6f56;
+  --chart-grid: #5c3d2e;
+  --chart-highlight: #f5e6d3;
+  --gold-glow: 0 0 20px rgba(202, 138, 4, 0.24);
+}
+
+[data-theme="light"] {
+  --bg-page: #fbf7f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3ebd9;
+  --bg-inset: #f7f1e3;
+  --bg-sticky: rgba(243, 235, 217, 0.96);
+  --bg-header-sort: #e8dcc4;
+  --text-primary: #1a0f0a;
+  --text-muted: #5c3d2e;
+  --border-subtle: #decdb4;
+  --border-divider: #e8dcc4;
+  --border-control: #7d6048;
+  --accent-gold: #925e03;
+  --accent-gold-hover: #7a4e02;
+  --accent-gold-text: #855302;
+  --accent-gold-ink: #ffffff;
+  --accent-purple-fill: #6b21a8;
+  --accent-purple-text: #6b21a8;
+  --accent-green-text: #166534;
+  --accent-red-text: #b91c1c;
+  --chart-gold: #9a6700;
+  --chart-purple: #6b21a8;
+  --chart-red: #b91c1c;
+  --chart-green: #166534;
+  --chart-neutral: #5c3d2e;
+  --chart-muted: #7d6048;
+  --chart-grid: #decdb4;
+  --chart-highlight: #1a0f0a;
+  --gold-glow: 0 4px 16px rgba(146, 94, 3, 0.14);
+}
+
+@layer base {
+  html {
+    font-family: "Spectral", Georgia, "Times New Roman", serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(202, 138, 4, 0.25);
+  }
+}
+
+.font-cinzel {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+}
+
+.font-spectral {
+  font-family: "Spectral", Georgia, "Times New Roman", serif;
+}
+
+.font-fira {
+  font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.recharts-sector,
+.recharts-rectangle,
+.recharts-symbols,
+.recharts-area-area,
+.recharts-area-curve {
+  transition: fill 250ms ease-out, fill-opacity 250ms ease-out, stroke 250ms ease-out,
+    stroke-width 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .recharts-sector,
+  .recharts-rectangle,
+  .recharts-symbols,
+  .recharts-area-area,
+  .recharts-area-curve {
+    transition: none;
+  }
+}
+
+@media print {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --bg-page: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-inset: #f8fafc;
+    --bg-sticky: #ffffff;
+    --bg-header-sort: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-muted: #334155;
+    --border-subtle: #cbd5e1;
+    --border-divider: #e2e8f0;
+    --border-control: #64748b;
+    --accent-gold: #855302;
+    --accent-gold-text: #855302;
+    --accent-gold-ink: #ffffff;
+    --accent-purple-fill: #6b21a8;
+    --accent-purple-text: #6b21a8;
+    --accent-green-text: #166534;
+    --accent-red-text: #b91c1c;
+    --chart-gold: #9a6700;
+    --chart-purple: #6b21a8;
+    --chart-red: #b91c1c;
+    --chart-green: #166534;
+    --chart-neutral: #334155;
+    --chart-muted: #64748b;
+    --chart-grid: #cbd5e1;
+    --chart-highlight: #0f172a;
+    --gold-glow: none;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+
+  svg text {
+    fill: #0f172a !important;
+  }
+}
