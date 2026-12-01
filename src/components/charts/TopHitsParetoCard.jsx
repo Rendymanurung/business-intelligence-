@@ -52,65 +52,47 @@ export default function TopHitsParetoCard() {
     [selectedSalesTier]
   );
 
-  const badgeLabel = activeTierMeta
-    ? `Tier: ${activeTierMeta.shortLabel}`
-    : null;
+  const badgeLabel = activeTierMeta ? `${activeTierMeta.shortLabel}` : null;
 
   const insight = useMemo(() => {
     if (viewMode === "pareto") {
       if (dataForParetoCard.length === 0) {
         return isEn
-          ? "No games match the active filters."
-          : "Tidak ada judul game yang cocok dengan filter aktif.";
+          ? "No games match active filters."
+          : "Tidak ada judul game untuk filter aktif.";
       }
       if (selectedSalesTier !== "ALL") {
         const activeRow = pareto.tiers.find((t) => t.key === selectedSalesTier);
         if (activeRow) {
-          return isEn
-            ? `Filtered to tier ${activeRow.tier}: ${formatInteger(
-                activeRow.count
-              )} releases (${formatPercent(activeRow.countShare)} of count) generating ${formatMillions(
-                activeRow.sales
-              )} units (${formatPercent(activeRow.salesShare)} of sales).`
-            : `Filter tier ${activeRow.tier}: mencakup ${formatInteger(
-                activeRow.count
-              )} rilis (${formatPercent(activeRow.countShare)} jumlah) dengan penjualan ${formatMillions(
-                activeRow.sales
-              )} unit (${formatPercent(activeRow.salesShare)} total pasar).`;
+          return `${activeRow.shortLabel}: ${formatInteger(activeRow.count)} game (${formatPercent(
+            activeRow.countShare
+          )}), ${formatMillions(activeRow.sales)} (${formatPercent(activeRow.salesShare)}).`;
         }
       }
       const longTail = pareto.tiers[pareto.tiers.length - 1];
       return isEn
-        ? `The top 10% of releases capture ${formatPercent(
-            pareto.top10PctShare
-          )} of global sales, while the Long Tail (${longTail.shortLabel}) represents ${formatPercent(
+        ? `Top 10% capture ${formatPercent(pareto.top10PctShare)} of sales; Long Tail holds ${formatPercent(
             longTail.countShare
-          )} of releases but only ${formatPercent(longTail.salesShare)} of sales.`
-        : `Sebanyak 10% rilis teratas menyumbang ${formatPercent(
+          )} titles / ${formatPercent(longTail.salesShare)} sales.`
+        : `10% rilis teratas kuasai ${formatPercent(
             pareto.top10PctShare
-          )} penjualan global, sedangkan segmen Long Tail (${longTail.shortLabel}) mengisi ${formatPercent(
-            longTail.countShare
-          )} jumlah rilis namun hanya ${formatPercent(longTail.salesShare)} penjualan.`;
+          )} penjualan; Long Tail ${formatPercent(longTail.countShare)} rilis hanya ${formatPercent(
+            longTail.salesShare
+          )}.`;
     }
 
     if (filteredData.length === 0) {
-      return isEn
-        ? "No games match the active filters."
-        : "Tidak ada judul game yang cocok dengan filter aktif.";
+      return isEn ? "No games match active filters." : "Tidak ada judul pada filter aktif.";
     }
     const leader = topTitles[0];
     if (!leader) return "";
     return isEn
-      ? `${leader.Name} tops combined multi-platform sales with ${formatMillions(
+      ? `${leader.Name} leads combined sales at ${formatMillions(
           leader.Global_Sales
-        )} units across ${formatInteger(
+        )} (${formatInteger(leader.releaseCount)} releases).`
+      : `${leader.Name} tertinggi (${formatMillions(leader.Global_Sales)} lintas ${formatInteger(
           leader.releaseCount
-        )} releases. Click any title for platform breakdown.`
-      : `${leader.Name} memuncaki peringkat gabungan dengan ${formatMillions(
-          leader.Global_Sales
-        )} unit lintas ${formatInteger(
-          leader.releaseCount
-        )} rilis. Klik judul mana saja untuk rincian per platform.`;
+        )} rilis).`;
   }, [filteredData.length, dataForParetoCard.length, viewMode, pareto, topTitles, selectedSalesTier, isEn]);
 
   const modeSwitcher = (
@@ -123,25 +105,25 @@ export default function TopHitsParetoCard() {
         type="button"
         onClick={() => setViewMode("hits")}
         aria-pressed={viewMode === "hits"}
-        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[28px] px-2 py-0.5 font-fell text-[11px] font-semibold rounded-md transition-colors ${
           viewMode === "hits"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         }`}
       >
-        {isEn ? "Top 10 Titles" : "Top 10 Judul"}
+        Top 10
       </button>
       <button
         type="button"
         onClick={() => setViewMode("pareto")}
         aria-pressed={viewMode === "pareto"}
-        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[28px] px-2 py-0.5 font-fell text-[11px] font-semibold rounded-md transition-colors ${
           viewMode === "pareto"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         }`}
       >
-        {isEn ? "Pareto Share" : "Konsentrasi Pareto"}
+        Pareto
       </button>
     </div>
   );
@@ -151,31 +133,30 @@ export default function TopHitsParetoCard() {
       title={
         viewMode === "hits"
           ? isEn
-            ? "Which game titles recorded the highest combined sales?"
-            : "Judul game apa yang mencatat penjualan tertinggi?"
+            ? "Top 10 Highest-Grossing Titles"
+            : "Top 10 Judul Penjualan Tertinggi"
           : isEn
-          ? "How skewed are sales between mega blockbusters and the long tail?"
-          : "Seberapa timpang konsentrasi penjualan antara hits dan long tail?"
+          ? "Pareto Sales Concentration"
+          : "Konsentrasi Pasar Pareto"
       }
       subtitle={
         viewMode === "hits"
           ? isEn
-            ? "Aggregated across platforms. Click any game to open platform breakdown."
-            : "Agregasi gabungan lintas platform. Klik judul untuk membuka rincian per konsol."
+            ? "Click any title for platform breakdown"
+            : "Klik judul untuk rincian multi-platform"
           : isEn
-          ? "Release share vs sales share across 4 tiers. Click any bar to filter by tier."
-          : "Perbandingan porsi rilis vs penjualan pada 4 tier. Klik batang untuk filter tier."
+          ? "Click bars or tiers below to filter dashboard"
+          : "Klik batang atau tombol tier untuk filter"
       }
       headerAction={modeSwitcher}
       activeBadge={badgeLabel}
       onClearBadge={() => setSelectedSalesTier("ALL")}
       exportFilename={viewMode === "pareto" ? "konsentrasi_pareto.png" : undefined}
       insight={insight}
-      className="lg:col-span-6"
     >
       {viewMode === "hits" ? (
         topTitles.length > 0 ? (
-          <div className="space-y-1.5 h-[340px] overflow-y-auto pr-1">
+          <div className="h-[195px] overflow-y-auto space-y-1 pr-0.5">
             {topTitles.map((game, idx) => {
               const widthPct = Math.max(4, (game.Global_Sales / maxTitleSales) * 100);
               return (
@@ -183,10 +164,10 @@ export default function TopHitsParetoCard() {
                   key={game.Name}
                   type="button"
                   onClick={() => openGameDetail(game.Name)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-elevated)] transition-colors text-left flex flex-col gap-1.5"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-[var(--bg-inset)] border border-[var(--border-subtle)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-elevated)] transition-colors text-left flex flex-col gap-1"
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="inline-flex items-center gap-2 min-w-0">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="inline-flex items-center gap-1.5 min-w-0">
                       <span className="font-fira text-[var(--accent-gold-text)] font-semibold shrink-0">
                         #{idx + 1}
                       </span>
@@ -194,7 +175,7 @@ export default function TopHitsParetoCard() {
                         {game.Name}
                       </span>
                       <ExternalLink
-                        className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0"
+                        className="w-3 h-3 text-[var(--text-muted)] shrink-0"
                         aria-hidden="true"
                       />
                     </span>
@@ -202,14 +183,14 @@ export default function TopHitsParetoCard() {
                       {formatMillions(game.Global_Sales)}
                     </span>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <div className="flex-1 h-1.5 bg-[var(--bg-surface)] rounded-sm overflow-hidden">
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1 h-1 bg-[var(--bg-surface)] rounded-sm overflow-hidden">
                       <div
                         className="h-full bg-[var(--accent-gold)] rounded-sm"
                         style={{ width: `${widthPct}%` }}
                       />
                     </div>
-                    <span className="font-fira text-[11px] text-[var(--text-muted)] shrink-0 tabular-nums">
+                    <span className="font-fira text-[10px] text-[var(--text-muted)] shrink-0 tabular-nums truncate max-w-[125px]">
                       {game.Platform} ({game.Year})
                     </span>
                   </div>
@@ -218,52 +199,50 @@ export default function TopHitsParetoCard() {
             })}
           </div>
         ) : (
-          <div className="h-[340px] flex items-center justify-center text-sm text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
-            {isEn ? "No matching titles for active filters." : "Tidak ada judul untuk filter aktif."}
+          <div className="h-[195px] flex items-center justify-center text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
+            {isEn ? "No matching titles." : "Tidak ada judul untuk filter aktif."}
           </div>
         )
       ) : (
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-primary)]">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className="w-2.5 h-2.5 rounded-sm"
-                  style={{ backgroundColor: "var(--chart-purple)" }}
-                  aria-hidden="true"
-                />
-                <span>{isEn ? "Release Count Share (%)" : "Porsi Jumlah Rilis (%)"}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  className="w-2.5 h-2.5 rounded-sm"
-                  style={{ backgroundColor: "var(--chart-gold)" }}
-                  aria-hidden="true"
-                />
-                <span>{isEn ? "Total Sales Share (%)" : "Porsi Total Penjualan (%)"}</span>
-              </span>
-            </div>
+        <div className="h-[195px] flex flex-col justify-between">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10.5px] text-[var(--text-primary)]">
+            <span className="inline-flex items-center gap-1">
+              <span
+                className="w-2 h-2 rounded-sm"
+                style={{ backgroundColor: "var(--chart-purple)" }}
+                aria-hidden="true"
+              />
+              <span>{isEn ? "Releases (%)" : "Rilis (%)"}</span>
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span
+                className="w-2 h-2 rounded-sm"
+                style={{ backgroundColor: "var(--chart-gold)" }}
+                aria-hidden="true"
+              />
+              <span>{isEn ? "Sales (%)" : "Penjualan (%)"}</span>
+            </span>
           </div>
 
-          <div className="h-[270px] w-full">
+          <div className="h-[140px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={pareto.tiers}
-                margin={{ top: 8, right: 16, left: 0, bottom: 8 }}
+                margin={{ top: 4, right: 8, left: -8, bottom: 0 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis
                   dataKey="shortLabel"
-                  tick={{ fontSize: 12, fill: "var(--chart-highlight)", fontFamily: "Fira Code, monospace" }}
+                  tick={{ fontSize: 10, fill: "var(--chart-highlight)", fontFamily: "Fira Code, monospace" }}
                   tickLine={false}
                   axisLine={{ stroke: "var(--chart-muted)" }}
                 />
                 <YAxis
                   domain={[0, 100]}
-                  tick={{ fontSize: 12, fill: "var(--chart-neutral)", fontFamily: "Fira Code, monospace" }}
+                  tick={{ fontSize: 10, fill: "var(--chart-neutral)", fontFamily: "Fira Code, monospace" }}
                   tickLine={false}
                   axisLine={false}
-                  width={44}
+                  width={36}
                   tickFormatter={(val) => `${val}%`}
                 />
                 <Tooltip
@@ -276,30 +255,26 @@ export default function TopHitsParetoCard() {
                         title={`Tier: ${d.tier}`}
                         rows={[
                           {
-                            label: isEn ? "Releases" : "Jumlah Rilis",
+                            label: isEn ? "Releases" : "Rilis",
                             value: `${formatInteger(d.count)} (${formatPercent(d.countShare)})`,
                             color: "var(--chart-purple)",
                           },
                           {
-                            label: isEn ? "Total Sales" : "Total Penjualan",
+                            label: isEn ? "Sales" : "Penjualan",
                             value: `${formatMillions(d.sales)} (${formatPercent(d.salesShare)})`,
                             color: "var(--chart-gold)",
                           },
                         ]}
-                        footer={
-                          isEn
-                            ? "Click bar to filter entire dashboard by tier"
-                            : "Klik batang untuk cross-filter dashboard per tier"
-                        }
+                        footer={isEn ? "Click bar to filter" : "Klik batang untuk filter tier"}
                       />
                     );
                   }}
                 />
                 <Bar
                   dataKey="countShare"
-                  name={isEn ? "Release Share" : "Porsi Rilis"}
+                  name={isEn ? "Releases" : "Porsi Rilis"}
                   fill="var(--chart-purple)"
-                  radius={[6, 6, 0, 0]}
+                  radius={[4, 4, 0, 0]}
                   isAnimationActive="auto"
                   animationDuration={550}
                   className="cursor-pointer"
@@ -322,9 +297,9 @@ export default function TopHitsParetoCard() {
                 </Bar>
                 <Bar
                   dataKey="salesShare"
-                  name={isEn ? "Sales Share" : "Porsi Penjualan"}
+                  name={isEn ? "Sales" : "Porsi Penjualan"}
                   fill="var(--chart-gold)"
-                  radius={[6, 6, 0, 0]}
+                  radius={[4, 4, 0, 0]}
                   isAnimationActive="auto"
                   animationDuration={550}
                   className="cursor-pointer"
@@ -350,9 +325,9 @@ export default function TopHitsParetoCard() {
           </div>
 
           <div
-            className="flex flex-wrap items-center gap-1.5"
+            className="grid grid-cols-4 gap-1"
             role="group"
-            aria-label={isEn ? "Filter by commercial tier" : "Filter menurut tier penjualan"}
+            aria-label={isEn ? "Filter by tier" : "Filter menurut tier"}
           >
             {pareto.tiers.map((tier) => {
               const active = selectedSalesTier === tier.key;
@@ -362,7 +337,7 @@ export default function TopHitsParetoCard() {
                   type="button"
                   onClick={() => toggleSalesTier(tier.key)}
                   aria-pressed={active}
-                  className={`min-h-[36px] px-2.5 py-1 rounded-md border text-xs font-fira transition-colors ${
+                  className={`min-h-[26px] px-1 py-0.5 rounded-md border text-[10px] font-fira truncate transition-colors ${
                     active
                       ? "bg-[var(--accent-gold)] border-[var(--accent-gold)] text-[var(--accent-gold-ink)] font-semibold"
                       : "bg-[var(--bg-inset)] border-[var(--border-control)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]"

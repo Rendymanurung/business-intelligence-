@@ -32,23 +32,29 @@ export default function ChartCard({
 
   return (
     <article
-      className={`bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-w-0 transition-colors duration-300 hover:border-[var(--border-control)] ${className}`}
+      className={`bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-w-0 transition-colors duration-300 hover:border-[var(--border-control)] ${className}`}
     >
       <div>
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-4">
+        <div className="flex items-start justify-between gap-2 mb-2">
           <div className="min-w-0">
-            <h3 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)] leading-[1.3]">
+            <h3
+              title={title}
+              className="font-fell text-sm sm:text-[15px] font-semibold text-[var(--text-primary)] leading-snug line-clamp-1"
+            >
               {title}
             </h3>
             {subtitle && (
-              <p className="mt-1 text-xs sm:text-sm text-[var(--text-muted)]">
+              <p
+                title={subtitle}
+                className="mt-0.5 text-[11px] text-[var(--text-muted)] leading-tight line-clamp-1"
+              >
                 {subtitle}
               </p>
             )}
           </div>
 
           {(headerAction || activeBadge || exportFilename) && (
-            <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+            <div className="no-print flex items-center gap-1.5 shrink-0">
               {headerAction}
               {exportFilename && (
                 <button
@@ -56,11 +62,10 @@ export default function ChartCard({
                   onClick={handleExportPng}
                   disabled={exporting}
                   aria-label={`${language === "en" ? "Export chart PNG" : "Unduh grafik PNG"}: ${title}`}
-                  title={language === "en" ? "Export as PNG" : "Simpan sebagai PNG"}
-                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-muted)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] disabled:opacity-50 transition-colors shrink-0"
+                  title={language === "en" ? "Export as PNG" : "Unduh PNG"}
+                  className="inline-flex items-center justify-center min-h-[34px] min-w-[34px] sm:min-h-[28px] sm:min-w-[28px] px-1.5 py-0.5 font-fell text-xs bg-[var(--bg-inset)] text-[var(--text-muted)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] disabled:opacity-50 transition-colors shrink-0"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{copy.downloadPng}</span>
                 </button>
               )}
               {activeBadge && (
@@ -68,10 +73,10 @@ export default function ChartCard({
                   type="button"
                   onClick={onClearBadge}
                   aria-label={`${language === "en" ? "Clear cross-filter" : "Lepas cross-filter"} ${activeBadge}`}
-                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] shrink-0"
+                  className="inline-flex items-center gap-1 min-h-[32px] sm:min-h-[26px] px-2 py-0.5 font-fell text-[11px] font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] shrink-0"
                 >
                   <span>{activeBadge}</span>
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <X className="w-3 h-3" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -84,7 +89,10 @@ export default function ChartCard({
       </div>
 
       {insight && (
-        <div className="mt-4 bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl px-4 py-3 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
+        <div
+          title={insight}
+          className="mt-2 bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1.5 text-[11px] text-[var(--text-primary)] leading-snug line-clamp-2"
+        >
           <span className="font-fell font-semibold text-[var(--accent-gold-text)]">
             {copy.findingLabel}
           </span>

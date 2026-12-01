@@ -6,23 +6,36 @@ import { getCopy } from "../../utils/i18n";
 import SettingsDrawer from "./SettingsDrawer";
 
 export default function Header({ onOpenMethodology }) {
-  const { rawData, filteredData, loading, language } = useFilters();
+  const {
+    rawData,
+    filteredData,
+    loading,
+    language,
+    activeView,
+    setActiveView,
+  } = useFilters();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsBtnRef = useRef(null);
   const copy = getCopy(language);
+  const isEn = language === "en";
+
+  const viewTabs = [
+    { id: "charts", label: copy.navCharts },
+    { id: "compare", label: copy.navCompare },
+    { id: "table", label: copy.navTable },
+  ];
 
   return (
     <>
       <header className="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <h1 className="font-fell text-2xl sm:text-[26px] xl:text-[32px] font-bold leading-[1.18] text-[var(--text-primary)] min-w-0">
-            {copy.appTitle}
-          </h1>
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
+            <h1 className="font-fell text-xl sm:text-2xl font-bold leading-tight text-[var(--text-primary)] truncate">
+              {copy.appTitle}
+            </h1>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {!loading && rawData.length > 0 && (
-              <div className="text-xs sm:text-sm text-[var(--text-muted)] bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl px-3 py-2 font-fira tabular-nums">
-                {copy.coverage}:{" "}
+              <div className="text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1 font-fira tabular-nums shrink-0">
                 <span className="font-semibold text-[var(--text-primary)]">
                   {formatInteger(filteredData.length)}
                 </span>{" "}
@@ -31,34 +44,67 @@ export default function Header({ onOpenMethodology }) {
                 </span>
               </div>
             )}
+          </div>
 
-            <button
-              type="button"
-              onClick={onOpenMethodology}
-              className="no-print inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-3.5 py-2 font-fell text-xs sm:text-sm font-semibold text-[var(--accent-gold-text)] bg-transparent border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--bg-elevated)] transition-colors duration-300"
+          <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2 shrink-0">
+            <nav
+              aria-label={isEn ? "Dashboard view switcher" : "Pengalih tampilan dashboard"}
+              role="tablist"
+              className="no-print inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-0.5"
             >
-              <BookOpen
-                className="w-4 h-4 text-[var(--accent-gold-text)] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{copy.methodology}</span>
-            </button>
+              {viewTabs.map((tab) => {
+                const isActive =
+                  activeView === tab.id ||
+                  (tab.id === "charts" &&
+                    (activeView === "all" || activeView === "overview" || activeView === "segments"));
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveView(tab.id)}
+                    className={`min-h-[38px] sm:min-h-[32px] px-2.5 sm:px-3 py-1 rounded-lg font-fell text-xs font-semibold transition-colors ${
+                      isActive
+                        ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </nav>
 
-            <button
-              ref={settingsBtnRef}
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              aria-haspopup="dialog"
-              aria-expanded={settingsOpen}
-              aria-label={copy.settings}
-              className="no-print inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-3.5 py-2 font-fell text-xs sm:text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-xl hover:border-[var(--accent-gold)] hover:bg-[var(--bg-elevated)] transition-colors"
-            >
-              <Settings
-                className="w-4 h-4 text-[var(--accent-gold-text)] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{copy.settings}</span>
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenMethodology}
+                className="no-print inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold text-[var(--accent-gold-text)] bg-transparent border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--bg-elevated)] transition-colors"
+              >
+                <BookOpen
+                  className="w-3.5 h-3.5 text-[var(--accent-gold-text)] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{isEn ? "Methodology" : "Metodologi"}</span>
+              </button>
+
+              <button
+                ref={settingsBtnRef}
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                aria-haspopup="dialog"
+                aria-expanded={settingsOpen}
+                aria-label={copy.settings}
+                className="no-print inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-xl hover:border-[var(--accent-gold)] hover:bg-[var(--bg-elevated)] transition-colors"
+              >
+                <Settings
+                  className="w-3.5 h-3.5 text-[var(--accent-gold-text)] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{copy.settings}</span>
+              </button>
+            </div>
           </div>
         </div>
       </header>

@@ -17,6 +17,8 @@ export function MultiSelectFilter({
   searchable = false,
   searchPlaceholder = "Cari opsi...",
   emptyLabel = "Opsi tidak ditemukan",
+  compact = false,
+  inlinePrefix = "",
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -80,10 +82,10 @@ export function MultiSelectFilter({
   const hasSelection = selectedValues.length > 0;
 
   return (
-    <div ref={rootRef} className="relative flex flex-col gap-1.5 min-w-0">
+    <div ref={rootRef} className={`relative flex flex-col ${compact ? "" : "gap-1.5"} min-w-0`}>
       <span
         id={labelId}
-        className="text-xs font-semibold text-[var(--text-muted)]"
+        className={compact ? "sr-only" : "text-xs font-semibold text-[var(--text-muted)]"}
       >
         {label}
       </span>
@@ -96,15 +98,24 @@ export function MultiSelectFilter({
         aria-labelledby={labelId}
         aria-controls={open ? listId : undefined}
         onClick={() => setOpen((prev) => !prev)}
-        className={`min-h-[44px] sm:min-h-[40px] w-full rounded-xl border px-3 py-1.5 text-sm flex items-center justify-between gap-2 transition-colors ${
+        className={`${
+          compact ? "min-h-[40px] sm:min-h-[36px] text-xs px-2.5 py-1" : "min-h-[44px] sm:min-h-[40px] text-sm px-3 py-1.5"
+        } w-full rounded-xl border flex items-center justify-between gap-1.5 transition-colors ${
           hasSelection
             ? "border-[var(--accent-gold)] bg-[var(--bg-elevated)] text-[var(--accent-gold-text)] font-semibold"
             : "border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]"
         }`}
       >
-        <span className="truncate text-left">{buttonSummary}</span>
+        <span className="truncate text-left flex items-center gap-1 min-w-0">
+          {inlinePrefix ? (
+            <span className="text-[var(--text-muted)] font-normal shrink-0">
+              {inlinePrefix}
+            </span>
+          ) : null}
+          <span className="truncate">{buttonSummary}</span>
+        </span>
         <ChevronDown
-          className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
+          className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${
             open ? "rotate-180" : ""
           } ${
             hasSelection
@@ -173,7 +184,7 @@ export function MultiSelectFilter({
                     role="option"
                     aria-selected={checked}
                     onClick={() => onToggle(opt.value)}
-                    className={`w-full min-h-[40px] sm:min-h-[34px] rounded-lg px-2.5 py-1.5 text-left text-xs flex items-center justify-between gap-2 transition-colors ${
+                    className={`w-full min-h-[36px] sm:min-h-[32px] rounded-lg px-2.5 py-1 text-left text-xs flex items-center justify-between gap-2 transition-colors ${
                       checked
                         ? "bg-[var(--bg-inset)] text-[var(--accent-gold-text)] font-semibold border border-[var(--accent-gold)]/50"
                         : "text-[var(--text-primary)] hover:bg-[var(--bg-inset)]"

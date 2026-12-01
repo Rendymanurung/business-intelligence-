@@ -32,7 +32,7 @@ function readInitialFiltersFromUrl() {
       region: "ALL",
       tier: "ALL",
       q: "",
-      view: "all",
+      view: "charts",
     };
   }
   const params = new URLSearchParams(window.location.search);
@@ -47,7 +47,7 @@ function readInitialFiltersFromUrl() {
     region: params.get("region") || "ALL",
     tier: params.get("tier") || "ALL",
     q: params.get("q") || "",
-    view: params.get("view") || "all",
+    view: params.get("view") || "charts",
   };
 }
 
@@ -133,7 +133,7 @@ export function FilterProvider({ children }) {
     if (selectedDominantRegion !== "ALL") params.set("region", selectedDominantRegion);
     if (selectedSalesTier !== "ALL") params.set("tier", selectedSalesTier);
     if (debouncedSearch) params.set("q", searchQuery.trim());
-    if (activeView !== "all") params.set("view", activeView);
+    if (activeView !== "charts") params.set("view", activeView);
 
     const qs = params.toString();
     const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;

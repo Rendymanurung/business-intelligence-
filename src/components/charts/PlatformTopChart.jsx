@@ -46,85 +46,66 @@ export default function PlatformTopChart() {
     selectedPlatforms.length === 0
       ? null
       : selectedPlatforms.length === 1
-      ? `Platform: ${selectedPlatforms[0]}`
-      : `${selectedPlatforms.length} Platform`;
+      ? `${selectedPlatforms[0]}`
+      : `${selectedPlatforms.length} Plat`;
 
   const insight = useMemo(() => {
     if (platformData.length === 0) {
       return isEn
-        ? "No platforms satisfy the active filters."
-        : "Tidak ada platform yang memenuhi kombinasi filter aktif.";
+        ? "No platforms match active filters."
+        : "Tidak ada platform pada kombinasi filter aktif.";
     }
     if (selectedPlatforms.length > 0) {
       if (selectedEntries.length > 0) {
         const salesSum = selectedEntries.reduce((s, p) => s + p.globalSales, 0);
         const shareSum = selectedEntries.reduce((s, p) => s + p.share, 0);
-        const countSum = selectedEntries.reduce((s, p) => s + p.count, 0);
         const names = selectedEntries.map((p) => p.name).join(" + ");
         return isEn
-          ? `${names} recorded ${formatMillions(salesSum)} units (${formatPercent(
-              shareSum
-            )}) across ${formatInteger(countSum)} releases.`
-          : `Platform ${names} mencatat ${formatMillions(salesSum)} unit (${formatPercent(
-              shareSum
-            )}) dari ${formatInteger(countSum)} rilis.`;
+          ? `${names}: ${formatMillions(salesSum)} units (${formatPercent(shareSum)}).`
+          : `${names}: ${formatMillions(salesSum)} unit (${formatPercent(shareSum)}).`;
       }
-      return isEn
-        ? `Filter active on platforms: ${selectedPlatforms.join(", ")}.`
-        : `Filter aktif pada platform ${selectedPlatforms.join(", ")}.`;
+      return `Filter: ${selectedPlatforms.join(", ")}.`;
     }
 
     const leader = platformData[0];
     const top3Share = platformData.slice(0, 3).reduce((acc, p) => acc + p.share, 0);
     return isEn
-      ? `${leader.name} is the top-selling console with ${formatMillions(
-          leader.globalSales
-        )} units (${formatPercent(leader.share)}), while the Top 3 capture ${formatPercent(
-          top3Share
-        )} across ${formatInteger(totalPlatforms)} active platforms.`
-      : `${leader.name} menjadi konsol terlaris dengan ${formatMillions(
-          leader.globalSales
-        )} unit (${formatPercent(leader.share)}), sementara Top 3 platform menguasai ${formatPercent(
-          top3Share
-        )} dari ${formatInteger(totalPlatforms)} platform aktif.`;
-  }, [platformData, totalPlatforms, selectedPlatforms, selectedEntries, isEn]);
+      ? `${leader.name} leads (${formatMillions(leader.globalSales)}, ${formatPercent(
+          leader.share
+        )}); Top 3 hold ${formatPercent(top3Share)}.`
+      : `${leader.name} terlaris (${formatMillions(leader.globalSales)}, ${formatPercent(
+          leader.share
+        )}); Top 3 kuasai ${formatPercent(top3Share)}.`;
+  }, [platformData, selectedPlatforms, selectedEntries, isEn]);
 
   const unitWord = isEn ? "units" : "unit";
 
   return (
     <ChartCard
-      title={
-        isEn
-          ? "Which specific consoles generated the highest volume?"
-          : "Konsol atau platform spesifik mana yang paling menguntungkan?"
-      }
+      title={isEn ? "Top 10 Selling Consoles" : "Top 10 Konsol Terlaris"}
       subtitle={
         isEn
-          ? `Top ${platformData.length} of ${formatInteger(totalPlatforms)} platforms (${formatPercent(
-              topShareSum
-            )} of sales). Click bars to multi-select.`
-          : `Top ${platformData.length} dari ${formatInteger(totalPlatforms)} platform (${formatPercent(
-              topShareSum
-            )} total penjualan). Klik batang untuk multi-select.`
+          ? `${formatPercent(topShareSum)} of ${formatInteger(totalPlatforms)} active platforms`
+          : `${formatPercent(topShareSum)} dari ${formatInteger(totalPlatforms)} platform aktif`
       }
       activeBadge={badgeLabel}
       onClearBadge={() => setSelectedPlatforms([])}
       exportFilename="konsol_terlaris.png"
       insight={insight}
-      className="lg:col-span-6"
     >
-      <div className="h-[340px] w-full">
+      <div className="h-[195px] w-full">
         {platformData.length > 0 ? (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={platformData}
               layout="vertical"
-              margin={{ top: 4, right: 66, left: 2, bottom: 4 }}
+              margin={{ top: 2, right: 44, left: -4, bottom: 0 }}
+              barSize={12}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" horizontal={false} />
               <XAxis
                 type="number"
-                tick={{ fontSize: 12, fill: "var(--chart-neutral)", fontFamily: "Fira Code, monospace" }}
+                tick={{ fontSize: 10, fill: "var(--chart-neutral)", fontFamily: "Fira Code, monospace" }}
                 tickLine={false}
                 axisLine={{ stroke: "var(--chart-muted)" }}
                 tickFormatter={(val) => `${formatNumber(val, val > 0 && val < 10 ? 1 : 0)}`}
@@ -132,8 +113,9 @@ export default function PlatformTopChart() {
               <YAxis
                 type="category"
                 dataKey="name"
-                width={58}
-                tick={{ fontSize: 12, fill: "var(--chart-highlight)", fontFamily: "Fira Code, monospace" }}
+                width={46}
+                interval={0}
+                tick={{ fontSize: 10.5, fill: "var(--chart-highlight)", fontFamily: "Fira Code, monospace" }}
                 tickLine={false}
                 axisLine={false}
               />
@@ -144,25 +126,21 @@ export default function PlatformTopChart() {
                   const d = payload[0].payload;
                   return (
                     <ChartTooltip
-                      title={`Platform ${d.name} (${d.family})`}
+                      title={`${d.name} (${d.family})`}
                       rows={[
-                        { label: isEn ? "Global Sales" : "Penjualan Global", value: `${formatMillions(d.globalSales)} ${unitWord}` },
-                        { label: isEn ? "Market Share" : "Pangsa Pasar", value: formatPercent(d.share) },
-                        { label: isEn ? "Releases" : "Jumlah Rilis", value: `${formatInteger(d.count)} game` },
-                        { label: isEn ? "Mean / Release" : "Rata-rata / Rilis", value: `${formatMillions(d.avgSales)}` },
+                        { label: "Global", value: `${formatMillions(d.globalSales)} ${unitWord}` },
+                        { label: isEn ? "Share" : "Pangsa", value: formatPercent(d.share) },
+                        { label: isEn ? "Releases" : "Rilis", value: `${formatInteger(d.count)} game` },
+                        { label: isEn ? "Mean" : "Rata-rata", value: `${formatMillions(d.avgSales)}` },
                       ]}
-                      footer={
-                        isEn
-                          ? "Click bar to toggle multi-select platform"
-                          : "Klik batang untuk tambah/lepas cross-filter platform"
-                      }
+                      footer={isEn ? "Click bar to filter" : "Klik batang untuk filter"}
                     />
                   );
                 }}
               />
               <Bar
                 dataKey="globalSales"
-                radius={[0, 6, 6, 0]}
+                radius={[0, 4, 4, 0]}
                 isAnimationActive="auto"
                 animationBegin={0}
                 animationDuration={550}
@@ -189,7 +167,7 @@ export default function PlatformTopChart() {
                   position="right"
                   formatter={(value) => formatCompactMillions(value)}
                   style={{
-                    fontSize: 11,
+                    fontSize: 9.5,
                     fill: "var(--chart-highlight)",
                     fontWeight: 600,
                     fontFamily: "Fira Code, monospace",
@@ -199,7 +177,7 @@ export default function PlatformTopChart() {
             </BarChart>
           </ResponsiveContainer>
         ) : (
-          <div className="h-full flex items-center justify-center text-sm text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
+          <div className="h-full flex items-center justify-center text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
             {isEn ? "No platforms for active filters." : "Tidak ada platform untuk filter aktif."}
           </div>
         )}

@@ -61,89 +61,64 @@ export default function KpiSection() {
     <section
       id="sec-kpi"
       aria-label={isEn ? "Executive KPI summary" : "Ringkasan indikator kinerja utama"}
-      className="space-y-3 print-break-avoid scroll-mt-24"
+      className="print-break-avoid scroll-mt-16"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
-          {copy.sec01}
-        </h2>
-        <span className="text-xs text-[var(--text-muted)] font-fira tabular-nums">
-          {isEn ? "Active share:" : "Porsi cakupan:"}{" "}
-          {formatPercent(summary.globalShareOfAll)}{" "}
-          {isEn ? "of historical sales" : "dari total penjualan historis"}
-        </span>
-      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <article className="bg-[var(--bg-elevated)] border border-[var(--accent-gold)]/60 rounded-xl px-3.5 py-2.5 shadow-[var(--gold-glow)] flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-fell text-xs font-semibold text-[var(--text-primary)] truncate">
+              {isEn ? "Total Global Sales" : "Total Penjualan Global"}
+            </h2>
+            <span className="font-fell text-[11px] font-semibold text-white bg-[var(--accent-purple-fill)] rounded-sm px-1.5 py-0.5 tabular-nums shrink-0">
+              {formatPercent(summary.globalShareOfAll)}
+            </span>
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <article className="lg:col-span-5 bg-[var(--bg-elevated)] border border-[var(--accent-gold)]/60 rounded-2xl p-6 shadow-[var(--gold-glow)] flex flex-col justify-between">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-fell text-sm font-semibold text-[var(--text-primary)]">
-                {isEn ? "Total Global Sales" : "Total Penjualan Global"}
-              </h3>
-              <span className="font-fell text-xs font-semibold text-white bg-[var(--accent-purple-fill)] rounded-md px-2.5 py-0.5 tabular-nums">
-                {formatPercent(summary.globalShareOfAll)} {isEn ? "market" : "pasar"}
-              </span>
-            </div>
-
-            <p className="mt-3 font-fira text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--accent-gold-text)] tabular-nums">
+          <div className="mt-1 flex items-baseline justify-between gap-2 tabular-nums">
+            <p className="font-fira text-lg sm:text-xl font-semibold text-[var(--accent-gold-text)] leading-tight">
               {formatMillions(summary.totalGlobal)}{" "}
-              <span className="font-fell text-base font-normal text-[var(--text-muted)]">
+              <span className="font-fell text-xs font-normal text-[var(--text-muted)]">
                 {copy.unitLabel}
               </span>
             </p>
-
             {periodDelta && (
-              <p className="mt-2 text-xs text-[var(--text-muted)] tabular-nums">
-                {isEn ? "Period change:" : "Perubahan periode:"}{" "}
-                <span
-                  className={`font-fira font-semibold ${
-                    periodDelta.salesDeltaPct >= 0
-                      ? "text-[var(--accent-green-text)]"
-                      : "text-[var(--accent-red-text)]"
-                  }`}
-                >
-                  {formatSignedPercent(periodDelta.salesDeltaPct)}
-                </span>{" "}
-                ({periodDelta.label})
-              </p>
+              <span
+                className={`font-fira text-[11px] font-semibold ${
+                  periodDelta.salesDeltaPct >= 0
+                    ? "text-[var(--accent-green-text)]"
+                    : "text-[var(--accent-red-text)]"
+                }`}
+                title={periodDelta.label}
+              >
+                {formatSignedPercent(periodDelta.salesDeltaPct)}
+              </span>
             )}
           </div>
 
           {regionalSegments.length > 0 && (
-            <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] space-y-2.5">
+            <div className="mt-1.5 space-y-1">
               <div
-                className="h-2.5 w-full rounded-sm overflow-hidden flex bg-[var(--bg-inset)] border border-[var(--border-subtle)]"
+                className="h-1.5 w-full rounded-sm overflow-hidden flex bg-[var(--bg-inset)]"
                 role="img"
                 aria-label={
                   isEn
-                    ? "Regional sales breakdown across NA, EU, JP, and Other"
-                    : "Proporsi penjualan regional NA, EU, JP, dan wilayah lainnya"
+                    ? "Regional sales breakdown NA EU JP Other"
+                    : "Proporsi penjualan regional NA EU JP Lainnya"
                 }
               >
                 {regionalSegments.map((seg) => (
                   <div
                     key={seg.key}
                     style={{ width: `${seg.pct}%`, backgroundColor: seg.color }}
-                    className="h-full transition-all duration-300"
+                    className="h-full"
                     title={`${seg.label}: ${formatMillions(seg.value)} (${formatPercent(seg.pct)})`}
                   />
                 ))}
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--text-primary)] tabular-nums">
+              <div className="flex items-center justify-between text-[10px] font-fira text-[var(--text-muted)] tabular-nums">
                 {regionalSegments.map((seg) => (
-                  <span key={seg.key} className="inline-flex items-center gap-1.5">
-                    <span
-                      className="w-2.5 h-2.5 rounded-sm shrink-0"
-                      style={{ backgroundColor: seg.color }}
-                      aria-hidden="true"
-                    />
-                    <span className="font-medium text-[var(--text-primary)]">
-                      {seg.label}
-                    </span>
-                    <span className="font-fira text-[var(--text-muted)]">
-                      {formatPercent(seg.pct)}
-                    </span>
+                  <span key={seg.key}>
+                    {seg.label} {formatPercent(seg.pct, 0)}
                   </span>
                 ))}
               </div>
@@ -151,114 +126,88 @@ export default function KpiSection() {
           )}
         </article>
 
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <h3 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
-                {isEn ? "Total Game Releases" : "Total Rilis Game"}
-              </h3>
-              <p className="mt-2 font-fira text-2xl sm:text-[28px] font-semibold text-[var(--text-primary)] tabular-nums">
-                {formatInteger(summary.count)}
-              </p>
-              {periodDelta && (
-                <p className="mt-1.5 text-[11px] text-[var(--text-muted)] tabular-nums">
-                  <span
-                    className={`font-fira font-semibold ${
-                      periodDelta.countDeltaPct >= 0
-                        ? "text-[var(--accent-green-text)]"
-                        : "text-[var(--accent-red-text)]"
-                    }`}
-                  >
-                    {formatSignedPercent(periodDelta.countDeltaPct)}
-                  </span>{" "}
-                  {copy.releases} ({periodDelta.label})
-                </p>
-              )}
-            </div>
-            <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)] space-y-1 tabular-nums">
-              <p>
-                <span className="font-fira font-semibold text-[var(--text-primary)]">
-                  {formatInteger(summary.uniqueTitles)}
-                </span>{" "}
-                {isEn ? "unique titles" : "judul unik"}
-              </p>
-              <p>
-                {isEn ? "Across " : "Tersebar di "}
-                <span className="font-fira font-semibold text-[var(--text-primary)]">
-                  {formatInteger(summary.uniquePlatforms)}
-                </span>{" "}
-                platform
-              </p>
-            </div>
-          </article>
+        <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
+              {isEn ? "Total Game Releases" : "Total Rilis Game"}
+            </h2>
+            {periodDelta && (
+              <span
+                className={`font-fira text-[11px] font-semibold tabular-nums ${
+                  periodDelta.countDeltaPct >= 0
+                    ? "text-[var(--accent-green-text)]"
+                    : "text-[var(--accent-red-text)]"
+                }`}
+                title={periodDelta.label}
+              >
+                {formatSignedPercent(periodDelta.countDeltaPct)}
+              </span>
+            )}
+          </div>
+          <p className="mt-1 font-fira text-lg sm:text-xl font-semibold text-[var(--text-primary)] tabular-nums leading-tight">
+            {formatInteger(summary.count)}
+          </p>
+          <p className="mt-1.5 text-[11px] text-[var(--text-muted)] font-fira tabular-nums truncate">
+            {formatInteger(summary.uniqueTitles)} {isEn ? "titles" : "judul"} ·{" "}
+            {formatInteger(summary.uniquePlatforms)} platform
+          </p>
+        </article>
 
-          <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <h3 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
-                {isEn ? "Mean Sales / Release" : "Rata-rata Penjualan / Rilis"}
-              </h3>
-              <p className="mt-2 font-fira text-2xl sm:text-[28px] font-semibold text-[var(--text-primary)] tabular-nums">
-                {formatMillions(summary.avgSales)}
-              </p>
+        <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
+              {isEn ? "Mean / Median Sales" : "Rata-rata / Median Rilis"}
+            </h2>
+            <span className="font-fira text-[11px] font-semibold text-[var(--accent-green-text)] tabular-nums">
+              Med: {formatMillions(summary.medianSales)}
+            </span>
+          </div>
+          <p className="mt-1 font-fira text-lg sm:text-xl font-semibold text-[var(--text-primary)] tabular-nums leading-tight">
+            {formatMillions(summary.avgSales)}
+          </p>
+          <div className="mt-1.5 flex items-center gap-2">
+            <div className="flex-1 h-1.5 bg-[var(--bg-inset)] rounded-sm overflow-hidden">
+              <div
+                className="h-full bg-[var(--accent-green-text)] rounded-sm"
+                style={{ width: `${medianRatioPct}%` }}
+              />
             </div>
-            <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-1.5">
-              <div className="flex items-center justify-between text-xs tabular-nums">
-                <span className="text-[var(--text-muted)]">Median</span>
-                <span className="font-fira font-semibold text-[var(--accent-green-text)]">
-                  {formatMillions(summary.medianSales)}
-                </span>
-              </div>
-              <div className="h-1.5 w-full bg-[var(--bg-inset)] rounded-sm overflow-hidden border border-[var(--border-subtle)]">
+            <span className="text-[10px] text-[var(--text-muted)] shrink-0">
+              {isEn ? "Hit skew" : "Skew hits"}
+            </span>
+          </div>
+        </article>
+
+        <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex flex-col justify-between">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
+              {isEn ? "Leading Genre" : "Genre Pemimpin"}
+            </h2>
+            {summary.topGenre && (
+              <span className="font-fira text-[11px] font-semibold text-[var(--accent-gold-text)] tabular-nums">
+                {formatPercent(summary.topGenre.share)}
+              </span>
+            )}
+          </div>
+          <p className="mt-1 font-fell text-lg sm:text-xl font-bold text-[var(--text-primary)] truncate leading-tight">
+            {summary.topGenre ? summary.topGenre.name : "-"}
+          </p>
+          {summary.topGenre ? (
+            <div className="mt-1.5 flex items-center gap-2">
+              <div className="flex-1 h-1.5 bg-[var(--bg-inset)] rounded-sm overflow-hidden">
                 <div
-                  className="h-full bg-[var(--accent-green-text)] rounded-sm transition-all duration-300"
-                  style={{ width: `${medianRatioPct}%` }}
+                  className="h-full bg-[var(--accent-gold)] rounded-sm"
+                  style={{ width: `${Math.min(100, summary.topGenre.share)}%` }}
                 />
               </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
-                {isEn
-                  ? "Mean-to-median gap reflects blockbuster skew"
-                  : "Jarak mean ke median menandakan skew judul hits"}
-              </p>
+              <span className="font-fira text-[11px] text-[var(--text-muted)] tabular-nums shrink-0">
+                {formatMillions(summary.topGenre.sales)}
+              </span>
             </div>
-          </article>
-
-          <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 flex flex-col justify-between">
-            <div>
-              <h3 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
-                {isEn ? "Leading Genre" : "Genre Pemimpin"}
-              </h3>
-              <p className="mt-2 font-fell text-xl sm:text-2xl font-bold text-[var(--text-primary)] truncate">
-                {summary.topGenre ? summary.topGenre.name : "-"}
-              </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-1.5 tabular-nums">
-              {summary.topGenre ? (
-                <>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-[var(--text-muted)]">Volume</span>
-                    <span className="font-fira font-semibold text-[var(--accent-gold-text)]">
-                      {formatMillions(summary.topGenre.sales)}
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full bg-[var(--bg-inset)] rounded-sm overflow-hidden border border-[var(--border-subtle)]">
-                    <div
-                      className="h-full bg-[var(--accent-gold)] rounded-sm transition-all duration-300"
-                      style={{ width: `${Math.min(100, summary.topGenre.share)}%` }}
-                    />
-                  </div>
-                  <p className="text-[11px] text-[var(--text-muted)]">
-                    {formatPercent(summary.topGenre.share)}{" "}
-                    {isEn ? "of active sales" : "dari total penjualan aktif"}
-                  </p>
-                </>
-              ) : (
-                <p className="text-xs text-[var(--text-muted)]">
-                  {isEn ? "No matching data" : "Tidak ada data pada filter"}
-                </p>
-              )}
-            </div>
-          </article>
-        </div>
+          ) : (
+            <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">-</p>
+          )}
+        </article>
       </div>
     </section>
   );

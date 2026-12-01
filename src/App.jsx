@@ -3,7 +3,6 @@ import { AlertTriangle, RotateCcw } from "lucide-react";
 import { FilterProvider, useFilters } from "./context/FilterContext";
 import Header from "./components/layout/Header";
 import FilterBar from "./components/layout/FilterBar";
-import SectionNav from "./components/layout/SectionNav";
 import KpiSection from "./components/kpi/KpiSection";
 import SalesTrendChart from "./components/charts/SalesTrendChart";
 import PlatformShareChart from "./components/charts/PlatformShareChart";
@@ -36,17 +35,20 @@ function DashboardContent() {
   const copy = getCopy(language);
   const isEn = language === "en";
 
-  const showOverview = activeView === "all" || activeView === "overview";
-  const showSegments = activeView === "all" || activeView === "segments";
+  const showCharts =
+    activeView === "charts" ||
+    activeView === "all" ||
+    activeView === "overview" ||
+    activeView === "segments";
   const showCompare = activeView === "compare";
-  const showTable = activeView === "all" || activeView === "table";
+  const showTable = activeView === "table" || activeView === "all";
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200">
       <Header onOpenMethodology={() => setMethodologyOpen(true)} />
       <FilterBar />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-3 space-y-3">
         {loading && (
           <div
             role="status"
@@ -87,8 +89,6 @@ function DashboardContent() {
             </button>
           </div>
         )}
-
-        {!loading && !error && rawData.length > 0 && <SectionNav />}
 
         {!loading && !error && rawData.length > 0 && showCompare && (
           <Suspense
@@ -134,75 +134,20 @@ function DashboardContent() {
 
         {!loading && !error && rawData.length > 0 && filteredData.length > 0 && !showCompare && (
           <>
-            {showOverview && (
+            {showCharts && (
               <>
                 <KpiSection />
 
                 <section
-                  id="sec-trend"
-                  aria-label={isEn ? "Market dynamics and ecosystem share" : "Dinamika pasar dan pangsa ekosistem"}
-                  className="space-y-3 print-break-avoid scroll-mt-24"
+                  aria-label={isEn ? "Executive charts grid" : "Grid grafik analitik utama"}
+                  className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 print-break-avoid"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
-                      {copy.sec02}
-                    </h2>
-                    <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
-                      {isEn
-                        ? "Click year points or ecosystem slices to cross-filter"
-                        : "Klik titik tahun atau segmen ekosistem untuk cross-filter"}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <SalesTrendChart />
-                    <PlatformShareChart />
-                  </div>
-                </section>
-              </>
-            )}
-
-            {showSegments && (
-              <>
-                <section
-                  id="sec-genre"
-                  aria-label={isEn ? "Genre performance and publisher strategy" : "Performa genre dan strategi publisher"}
-                  className="space-y-3 print-break-avoid scroll-mt-24"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
-                      {copy.sec03}
-                    </h2>
-                    <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
-                      {isEn
-                        ? "Multi-select genres, regional tastes, and publisher efficiency"
-                        : "Multi-select genre, preferensi wilayah, dan efisiensi rata-rata publisher"}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <GenreSalesChart />
-                    <PublisherPerformanceChart />
-                  </div>
-                </section>
-
-                <section
-                  id="sec-platform"
-                  aria-label={isEn ? "Top consoles, top hits, and Pareto skew" : "Konsol teratas, top hits, dan konsentrasi pareto"}
-                  className="space-y-3 print-break-avoid scroll-mt-24"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
-                      {copy.sec04}
-                    </h2>
-                    <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
-                      {isEn
-                        ? "Top 10 platforms, combined game hits, and interactive Pareto tier cross-filter"
-                        : "Peringkat 10 platform utama, judul terlaris lintas konsol, dan cross-filter tier Pareto"}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <PlatformTopChart />
-                    <TopHitsParetoCard />
-                  </div>
+                  <SalesTrendChart />
+                  <PlatformShareChart />
+                  <GenreSalesChart />
+                  <PublisherPerformanceChart />
+                  <PlatformTopChart />
+                  <TopHitsParetoCard />
                 </section>
               </>
             )}
@@ -222,8 +167,8 @@ function DashboardContent() {
         )}
       </main>
 
-      <footer className="bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--text-muted)]">
+      <footer className="bg-[var(--bg-surface)] border-t border-[var(--border-subtle)]">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-[var(--text-muted)]">
           <p className="font-fell text-[var(--text-primary)]">
             {isEn
               ? "Global Video Game Sales Business Intelligence Dashboard (1980 to 2016)"
@@ -231,8 +176,8 @@ function DashboardContent() {
           </p>
           <p className="font-fira">
             {isEn
-              ? "Dataset source: public/data/dataset.json (16,322 validated rows)"
-              : "Sumber dataset: public/data/dataset.json (16.322 baris tervalidasi)"}
+              ? "Dataset: public/data/dataset.json (16,322 rows)"
+              : "Dataset: public/data/dataset.json (16.322 baris)"}
           </p>
         </div>
       </footer>
