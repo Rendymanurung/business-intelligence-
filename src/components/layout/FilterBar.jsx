@@ -95,7 +95,7 @@ export default function FilterBar() {
       aria-label={isEn ? "Global dashboard filters" : "Filter global dashboard"}
       className="no-print relative z-30 bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)]"
     >
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-2 space-y-1.5">
+      <div className="w-full px-3 sm:px-5 lg:px-6 py-2 space-y-1.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
           <div className="sm:col-span-2 lg:col-span-3 relative min-w-0">
             <label htmlFor="filter-search" className="sr-only">

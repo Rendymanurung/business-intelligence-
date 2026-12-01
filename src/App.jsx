@@ -48,7 +48,7 @@ function DashboardContent() {
       <Header onOpenMethodology={() => setMethodologyOpen(true)} />
       <FilterBar />
 
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 lg:px-6 py-3 space-y-3">
+      <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-3 space-y-3">
         {loading && (
           <div
             role="status"
@@ -168,7 +168,7 @@ function DashboardContent() {
       </main>
 
       <footer className="bg-[var(--bg-surface)] border-t border-[var(--border-subtle)]">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-[var(--text-muted)]">
+        <div className="w-full px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-[var(--text-muted)]">
           <p className="font-fell text-[var(--text-primary)]">
             {isEn
               ? "Global Video Game Sales Business Intelligence Dashboard (1980 to 2016)"

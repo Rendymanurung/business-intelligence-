@@ -60,7 +60,7 @@ export default function PublisherPerformanceChart() {
     const labeled = rawTopPublishers.map((pub) => {
       let shortLabel = "";
       if (pub.name === highestAvg.name || pub.name === mostProlific.name) {
-        shortLabel = pub.name.length > 14 ? `${pub.name.slice(0, 12)}..` : pub.name;
+        shortLabel = pub.name.length > 18 ? `${pub.name.slice(0, 16)}..` : pub.name;
       }
       return { ...pub, shortLabel };
     });
@@ -214,7 +214,7 @@ export default function PublisherPerformanceChart() {
         <div className="h-[164px] w-full">
           {publisherData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
-              <ScatterChart margin={{ top: 18, right: 14, bottom: 4, left: -8 }}>
+              <ScatterChart margin={{ top: 22, right: 26, bottom: 4, left: -6 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
                 <XAxis
                   type="number"
@@ -227,6 +227,7 @@ export default function PublisherPerformanceChart() {
                 <YAxis
                   type="number"
                   dataKey="avgSales"
+                  domain={[0, (dataMax) => Number(((Number(dataMax) || 1) * 1.15).toFixed(2))]}
                   name={isEn ? "Mean" : "Rata-rata"}
                   tick={{ fontSize: 10, fill: "var(--chart-neutral)", fontFamily: "Fira Code, monospace" }}
                   tickLine={false}
