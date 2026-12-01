@@ -215,7 +215,7 @@ export default function PublisherPerformanceChart() {
                     value: isEn ? "Number of Titles Released" : "Jumlah Judul Dirilis",
                     position: "insideBottom",
                     offset: -10,
-                    style: { fontSize: 12, fill: "var(--chart-neutral)", fontFamily: "Spectral, serif" },
+                    style: { fontSize: 12, fill: "var(--chart-neutral)", fontFamily: "IM Fell English, Georgia, serif" },
                   }}
                 />
                 <YAxis
@@ -236,7 +236,7 @@ export default function PublisherPerformanceChart() {
                       fontSize: 12,
                       fill: "var(--chart-neutral)",
                       textAnchor: "middle",
-                      fontFamily: "Spectral, serif",
+                      fontFamily: "IM Fell English, Georgia, serif",
                     },
                   }}
                 />
@@ -342,7 +342,7 @@ export default function PublisherPerformanceChart() {
                       fontSize: 11,
                       fill: "var(--chart-highlight)",
                       fontWeight: 600,
-                      fontFamily: "Spectral, serif",
+                      fontFamily: "IM Fell English, Georgia, serif",
                     }}
                   />
                 </Scatter>
@@ -364,7 +364,7 @@ export default function PublisherPerformanceChart() {
               role="group"
               aria-label={isEn ? "Top 5 Publisher shortcuts" : "Pintasan filter Top 5 Publisher"}
             >
-              <span className="font-cinzel text-[11px] font-semibold text-[var(--text-muted)] mr-1">
+              <span className="font-fell text-[11px] font-semibold text-[var(--text-muted)] mr-1">
                 Top 5:
               </span>
               {topFive.map((pub) => {
@@ -375,7 +375,7 @@ export default function PublisherPerformanceChart() {
                     type="button"
                     onClick={() => togglePublisher(pub.name)}
                     aria-pressed={active}
-                    className={`min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-cinzel text-xs font-medium rounded-md border transition-colors ${
+                    className={`min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-medium rounded-md border transition-colors ${
                       active
                         ? "bg-[var(--accent-purple-fill)] border-[var(--accent-purple-text)] text-white font-semibold"
                         : "bg-[var(--bg-inset)] border-[var(--border-control)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]"

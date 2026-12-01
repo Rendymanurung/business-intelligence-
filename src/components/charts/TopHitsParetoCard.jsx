@@ -123,7 +123,7 @@ export default function TopHitsParetoCard() {
         type="button"
         onClick={() => setViewMode("hits")}
         aria-pressed={viewMode === "hits"}
-        className={`min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
           viewMode === "hits"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -135,7 +135,7 @@ export default function TopHitsParetoCard() {
         type="button"
         onClick={() => setViewMode("pareto")}
         aria-pressed={viewMode === "pareto"}
-        className={`min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
           viewMode === "pareto"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

@@ -68,14 +68,14 @@ export async function exportChartAsPng(containerEl, filename, title) {
 
     if (title) {
       ctx.fillStyle = textColor;
-      ctx.font = "600 15px Cinzel, Georgia, serif";
+      ctx.font = "600 16px 'IM Fell English', Georgia, serif";
       ctx.fillText(title, padX, 28, width);
     }
 
     ctx.drawImage(img, padX, headerPad, width, height);
 
     ctx.fillStyle = mutedColor;
-    ctx.font = "400 10px Spectral, Georgia, serif";
+    ctx.font = "400 10px 'IM Fell English', Georgia, serif";
     ctx.fillText("Sumber: dataset.json (1980-2016)", padX, height + headerPad + 14);
 
     const pngUrl = canvas.toDataURL("image/png");

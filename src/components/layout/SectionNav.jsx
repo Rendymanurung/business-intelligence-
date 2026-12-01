@@ -42,7 +42,7 @@ export default function SectionNav() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveView(tab.id)}
-              className={`min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl font-cinzel text-xs font-semibold transition-colors ${
+              className={`min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-xl font-fell text-xs font-semibold transition-colors ${
                 isActive
                   ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
                   : "bg-[var(--bg-inset)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--accent-gold)]"
@@ -77,7 +77,7 @@ export default function SectionNav() {
           type="button"
           onClick={handleBackToTop}
           aria-label={isEn ? "Scroll back to top" : "Kembali ke bagian atas halaman"}
-          className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-control)] text-xs font-cinzel font-semibold text-[var(--text-primary)] hover:border-[var(--accent-gold)] transition-colors"
+          className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-3 py-1 rounded-xl bg-[var(--bg-inset)] border border-[var(--border-control)] text-xs font-fell font-semibold text-[var(--text-primary)] hover:border-[var(--accent-gold)] transition-colors"
         >
           <ArrowUp className="w-3.5 h-3.5 text-[var(--accent-gold-text)]" aria-hidden="true" />
           <span>{copy.backToTop}</span>

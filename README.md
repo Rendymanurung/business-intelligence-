@@ -56,7 +56,7 @@ python scripts/prepare_dataset.py
 - **6 Modul Visualisasi Analitik, Cross-Filtering, & Ekspor PNG**: seluruh grafik mendukung ekspor langsung ke gambar `.png`, disertai cross-filter klik langsung termasuk pada 4 tier komersial Pareto (`> 5 jt`, `1 - 5 jt`, `0,25 - 1 jt`, `< 0,25 jt`).
 - **Sinkronisasi URL & Preset Skenario**: kondisi filter tersimpan otomatis di parameter query URL (`Salin Tautan`), dilengkapi 3 tombol skenario cepat presentasi (`Puncak Industri 2006-2011`, `Pasar Dominan Jepang`, `Era Klasik 1980-1995`).
 - **Rollup Multi-Platform & Drill-Down Modal**: tabel mendukung mode `Per Rilis` dan `Per Judul (Rollup)` (`11.357` judul unik) serta klik judul untuk membuka modal rincian penjualan lintas konsol, ditambah lompat halaman langsung dan Export Filtered CSV.
-- **Font Lokal & Code-Splitting**: font `Cinzel`, `Spectral`, dan `Fira Code` dibundel offline melalui `@fontsource`, disertai pemecahan chunk vendor Vite dan lazy-loading untuk panel komparasi, tabel, serta modal.
+- **Font Lokal & Code-Splitting**: font `IM Fell English` dan `Fira Code` dibundel offline melalui `@fontsource`, disertai pemecahan chunk vendor Vite dan lazy-loading untuk panel komparasi, tabel, serta modal.
 
 ## Ringkasan Temuan Analitik Utama
 

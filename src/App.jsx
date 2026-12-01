@@ -57,7 +57,7 @@ function DashboardContent() {
               className="w-8 h-8 rounded-full border-2 border-[var(--border-subtle)] border-t-[var(--accent-gold)] animate-spin"
               aria-hidden="true"
             />
-            <p className="font-cinzel text-sm font-semibold text-[var(--text-primary)]">
+            <p className="font-fell text-sm font-semibold text-[var(--text-primary)]">
               {copy.loadingTitle}
             </p>
             <p className="text-xs text-[var(--text-muted)]">{copy.loadingSub}</p>
@@ -72,7 +72,7 @@ function DashboardContent() {
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-[#F5E6D3] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <h2 className="font-cinzel text-sm font-bold text-[#F5E6D3]">
+                <h2 className="font-fell text-sm font-bold text-[#F5E6D3]">
                   {copy.errorTitle}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-[#F5E6D3]/90">{error}</p>
@@ -81,7 +81,7 @@ function DashboardContent() {
             <button
               type="button"
               onClick={retryLoad}
-              className="min-h-[44px] sm:min-h-[40px] px-4 py-2 font-cinzel text-sm font-semibold text-[#1A0F0A] bg-[#CA8A04] border border-[#DAA520] rounded-lg hover:bg-[#B8780A] shrink-0"
+              className="min-h-[44px] sm:min-h-[40px] px-4 py-2 font-fell text-sm font-semibold text-[#1A0F0A] bg-[#CA8A04] border border-[#DAA520] rounded-lg hover:bg-[#B8780A] shrink-0"
             >
               {copy.retry}
             </button>
@@ -107,7 +107,7 @@ function DashboardContent() {
             role="status"
             className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-8 text-center space-y-3"
           >
-            <h2 className="font-cinzel text-base font-bold text-[var(--text-primary)]">
+            <h2 className="font-fell text-base font-bold text-[var(--text-primary)]">
               {copy.noDataFilter}
             </h2>
             <p className="text-sm text-[var(--text-muted)] max-w-xl mx-auto">
@@ -123,7 +123,7 @@ function DashboardContent() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-5 py-2 font-cinzel text-sm font-semibold text-[var(--accent-gold-ink)] bg-[var(--accent-gold)] border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--accent-gold-hover)]"
+                className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-5 py-2 font-fell text-sm font-semibold text-[var(--accent-gold-ink)] bg-[var(--accent-gold)] border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--accent-gold-hover)]"
               >
                 <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 <span>{copy.resetAll}</span>
@@ -144,7 +144,7 @@ function DashboardContent() {
                   className="space-y-3 print-break-avoid scroll-mt-24"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+                    <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
                       {copy.sec02}
                     </h2>
                     <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
@@ -169,7 +169,7 @@ function DashboardContent() {
                   className="space-y-3 print-break-avoid scroll-mt-24"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+                    <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
                       {copy.sec03}
                     </h2>
                     <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
@@ -190,7 +190,7 @@ function DashboardContent() {
                   className="space-y-3 print-break-avoid scroll-mt-24"
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+                    <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
                       {copy.sec04}
                     </h2>
                     <span className="text-xs text-[var(--text-muted)] hidden sm:inline">
@@ -224,7 +224,7 @@ function DashboardContent() {
 
       <footer className="bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-[var(--text-muted)]">
-          <p className="font-cinzel text-[var(--text-primary)]">
+          <p className="font-fell text-[var(--text-primary)]">
             {isEn
               ? "Global Video Game Sales Business Intelligence Dashboard (1980 to 2016)"
               : "Dashboard Business Intelligence Penjualan Video Game Global (1980 sampai 2016)"}

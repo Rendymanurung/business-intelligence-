@@ -189,7 +189,7 @@ export default function SalesTrendChart() {
         type="button"
         onClick={() => setViewMode("regional")}
         aria-pressed={viewMode === "regional"}
-        className={`min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
           viewMode === "regional"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -201,7 +201,7 @@ export default function SalesTrendChart() {
         type="button"
         onClick={() => setViewMode("volume")}
         aria-pressed={viewMode === "volume"}
-        className={`min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
           viewMode === "volume"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

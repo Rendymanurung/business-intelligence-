@@ -31,12 +31,12 @@ export default function Header({ onOpenMethodology }) {
     <header className="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-divider)]">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-cinzel font-semibold text-[var(--accent-gold-text)]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-fell font-semibold text-[var(--accent-gold-text)]">
             <span>Business Intelligence</span>
             <span className="text-[var(--text-muted)]" aria-hidden="true">
               /
             </span>
-            <span className="text-[var(--text-muted)] font-spectral font-normal">
+            <span className="text-[var(--text-muted)] font-fell font-normal">
               {copy.brandSub}
             </span>
           </div>
@@ -62,7 +62,7 @@ export default function Header({ onOpenMethodology }) {
                   ? "Ubah bahasa ke English"
                   : "Switch language to Indonesian"
               }
-              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
+              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
             >
               <Languages
                 className="w-3.5 h-3.5 text-[var(--accent-gold-text)] shrink-0"
@@ -75,7 +75,7 @@ export default function Header({ onOpenMethodology }) {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? copy.themeLight : copy.themeDark}
-              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
+              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-fell text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
             >
               {theme === "dark" ? (
                 <Sun
@@ -101,7 +101,7 @@ export default function Header({ onOpenMethodology }) {
                   ? "Salin tautan kondisi filter aktif"
                   : "Copy active filter state link"
               }
-              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
+              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-fell text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
             >
               {copied ? (
                 <Check
@@ -125,7 +125,7 @@ export default function Header({ onOpenMethodology }) {
                   ? "Cetak atau simpan laporan ke PDF"
                   : "Print or save report as PDF"
               }
-              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
+              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-2.5 py-1 font-fell text-xs font-medium text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] transition-colors"
             >
               <Printer
                 className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0"
@@ -137,14 +137,14 @@ export default function Header({ onOpenMethodology }) {
         </div>
 
         <div className="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h1 className="font-cinzel text-2xl sm:text-[28px] lg:text-[32px] font-bold leading-[1.18] text-[var(--text-primary)]">
+          <h1 className="font-fell text-2xl sm:text-[28px] lg:text-[32px] font-bold leading-[1.18] text-[var(--text-primary)]">
             {copy.appTitle}
           </h1>
 
           <button
             type="button"
             onClick={onOpenMethodology}
-            className="no-print self-start sm:self-auto shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 py-2 font-cinzel text-xs sm:text-sm font-semibold text-[var(--accent-gold-text)] bg-transparent border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--bg-elevated)] transition-colors duration-300"
+            className="no-print self-start sm:self-auto shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 py-2 font-fell text-xs sm:text-sm font-semibold text-[var(--accent-gold-text)] bg-transparent border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--bg-elevated)] transition-colors duration-300"
           >
             <BookOpen
               className="w-4 h-4 text-[var(--accent-gold-text)] shrink-0"

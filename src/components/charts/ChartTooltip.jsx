@@ -2,7 +2,7 @@ export default function ChartTooltip({ title, rows, footer }) {
   return (
     <div className="bg-[var(--bg-elevated)] border border-[var(--accent-gold)]/50 rounded-xl shadow-lg px-3.5 py-2.5 text-xs text-[var(--text-primary)] max-w-[260px]">
       {title && (
-        <p className="font-cinzel font-semibold text-[var(--text-primary)] pb-1.5 mb-1.5 border-b border-[var(--border-subtle)]">
+        <p className="font-fell font-semibold text-[var(--text-primary)] pb-1.5 mb-1.5 border-b border-[var(--border-subtle)]">
           {title}
         </p>
       )}

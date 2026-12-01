@@ -37,7 +37,7 @@ export default function ChartCard({
       <div>
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 mb-4">
           <div className="min-w-0">
-            <h3 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)] leading-[1.3]">
+            <h3 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)] leading-[1.3]">
               {title}
             </h3>
             {subtitle && (
@@ -57,7 +57,7 @@ export default function ChartCard({
                   disabled={exporting}
                   aria-label={`${language === "en" ? "Export chart PNG" : "Unduh grafik PNG"}: ${title}`}
                   title={language === "en" ? "Export as PNG" : "Simpan sebagai PNG"}
-                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-cinzel text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-muted)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] disabled:opacity-50 transition-colors shrink-0"
+                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-muted)] border border-[var(--border-control)] rounded-lg hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] disabled:opacity-50 transition-colors shrink-0"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{copy.downloadPng}</span>
@@ -68,7 +68,7 @@ export default function ChartCard({
                   type="button"
                   onClick={onClearBadge}
                   aria-label={`${language === "en" ? "Clear cross-filter" : "Lepas cross-filter"} ${activeBadge}`}
-                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-cinzel text-xs font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] shrink-0"
+                  className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] shrink-0"
                 >
                   <span>{activeBadge}</span>
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -85,7 +85,7 @@ export default function ChartCard({
 
       {insight && (
         <div className="mt-4 bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl px-4 py-3 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
-          <span className="font-cinzel font-semibold text-[var(--accent-gold-text)]">
+          <span className="font-fell font-semibold text-[var(--accent-gold-text)]">
             {copy.findingLabel}
           </span>
           {insight}

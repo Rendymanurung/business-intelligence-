@@ -117,7 +117,7 @@ export default function GenreSalesChart() {
         type="button"
         onClick={() => setViewMode("global")}
         aria-pressed={viewMode === "global"}
-        className={`min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
           viewMode === "global"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -129,7 +129,7 @@ export default function GenreSalesChart() {
         type="button"
         onClick={() => setViewMode("regional")}
         aria-pressed={viewMode === "regional"}
-        className={`min-h-[34px] px-2.5 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+        className={`min-h-[34px] px-2.5 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
           viewMode === "regional"
             ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -204,7 +204,7 @@ export default function GenreSalesChart() {
                   type="category"
                   dataKey="name"
                   width={92}
-                  tick={{ fontSize: 12, fill: "var(--chart-highlight)", fontFamily: "Spectral, serif" }}
+                  tick={{ fontSize: 12, fill: "var(--chart-highlight)", fontFamily: "IM Fell English, Georgia, serif" }}
                   tickLine={false}
                   axisLine={false}
                 />
@@ -283,7 +283,7 @@ export default function GenreSalesChart() {
                   type="category"
                   dataKey="name"
                   width={92}
-                  tick={{ fontSize: 12, fill: "var(--chart-highlight)", fontFamily: "Spectral, serif" }}
+                  tick={{ fontSize: 12, fill: "var(--chart-highlight)", fontFamily: "IM Fell English, Georgia, serif" }}
                   tickLine={false}
                   axisLine={false}
                 />

@@ -64,7 +64,7 @@
 
 @layer base {
   html {
-    font-family: "Spectral", Georgia, "Times New Roman", serif;
+    font-family: "IM Fell English", Georgia, "Times New Roman", serif;
     background-color: var(--bg-page);
     color: var(--text-primary);
     scroll-behavior: smooth;
@@ -83,12 +83,8 @@
   }
 }
 
-.font-cinzel {
-  font-family: "Cinzel", Georgia, "Times New Roman", serif;
-}
-
-.font-spectral {
-  font-family: "Spectral", Georgia, "Times New Roman", serif;
+.font-fell {
+  font-family: "IM Fell English", Georgia, "Times New Roman", serif;
 }
 
 .font-fira {

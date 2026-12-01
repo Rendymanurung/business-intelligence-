@@ -1,7 +1,7 @@
 # DESIGN.md: QuestUI Adaptation for Global Video Game BI Dashboard
 
 ## Visual Direction & Dial
-- **Identity**: QuestUI Fantasy RPG Ledger adapted for Business Intelligence analytics (ornate dark brown parchment palette, dual-serif typography with Cinzel headings and Spectral body, angular 2px/4px/6px radii, and Fira Code tabular figures).
+- **Identity**: QuestUI Fantasy RPG Ledger adapted for Business Intelligence analytics (ornate dark brown parchment palette, IM Fell English typography across headlines and body prose paired with Fira Code tabular figures, and rounded-rectangle corner hierarchy).
 - **Design Read**: Executive BI dashboard styled with QuestUI dark warm parchment aesthetics, dial `ENERGY 2 / RHYTHM 2 / MOTION 2`.
 
 ## Color Tokens (R-25 WCAG AA Verified)
@@ -17,8 +17,7 @@
 - **Borders**: `#5C3D2E` for decorative card hairlines; `#8B6F56` / `#9E7B56` for interactive control borders (`3.57:1` to `4.29:1` non-text contrast >= `3.0:1`)
 
 ## Typography
-- **Headlines & UI Labels**: `Cinzel` (serif)
-- **Body & Analytical Insights**: `Spectral` (serif)
+- **Headlines, UI Labels & Body Prose**: `IM Fell English` (serif)
 - **Tabular Figures & Code**: `Fira Code` (monospace)
 
 ## Radii & Spacing (Rounded Rectangle Override)
@@ -30,5 +29,5 @@
 ## Antislop Conflict Resolutions (Recorded)
 - **R-11 (Border Radius Override)**: Per explicit owner request, sharp QuestUI `2px`/`4px` corners are updated to a clear rounded-rectangle hierarchy (`6px` chips -> `8px` controls -> `12px` inner panels -> `16px` cards/modals) without collapsing everything into `rounded-full` pills.
 - **R-13 (Glow Dose Cap)**: Gold glow (`#CA8A04`) is applied only as a focus accent on 1-2 focal elements (the Hero KPI card and active primary action/focus), rather than all cards and panels simultaneously.
-- **R-06 (Wide-Tracked Uppercase Labels)**: Chips and small labels use `Cinzel` in natural title/sentence case without forced uppercase or wide letter-spacing.
+- **R-06 (Wide-Tracked Uppercase Labels)**: Chips and small labels use `IM Fell English` in natural title/sentence case without forced uppercase or wide letter-spacing.
 - **R-25 (WCAG AA Contrast Hard Gate)**: `#991B1B` (`2.00:1`), `#581C87` (`1.53:1`), and `#5C3D2E` interactive borders (`1.71:1`) on `#2C1A10` are upgraded in luminance (`#EF4444`/`#F87171`, `#A855F7`/`#C084FC`, `#8B6F56`/`#9E7B56`) so all text meets `4.5:1` and non-text UI/charts meet `3.0:1`.

@@ -244,7 +244,7 @@ export default function PlatformShareChart() {
               </PieChart>
             </ResponsiveContainer>
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-              <span className="font-cinzel text-[11px] font-medium text-[var(--text-muted)] max-w-[96px] truncate">
+              <span className="font-fell text-[11px] font-medium text-[var(--text-muted)] max-w-[96px] truncate">
                 {centerDisplay.label}
               </span>
               <span className="font-fira text-sm font-semibold text-[var(--text-primary)] tabular-nums">
@@ -282,7 +282,7 @@ export default function PlatformShareChart() {
                       style={{ backgroundColor: dotColor }}
                       aria-hidden="true"
                     />
-                    <span className="truncate font-cinzel font-medium">{entry.name}</span>
+                    <span className="truncate font-fell font-medium">{entry.name}</span>
                   </span>
                   <span className="font-fira tabular-nums text-[var(--text-muted)] shrink-0">
                     {formatPercent(entry.share)}

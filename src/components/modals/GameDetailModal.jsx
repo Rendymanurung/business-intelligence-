@@ -91,12 +91,12 @@ export default function GameDetailModal({ title, onClose }) {
       >
         <div className="px-6 py-4 bg-[var(--bg-surface)] border-b border-[var(--border-subtle)] flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-cinzel text-xs font-semibold text-[var(--accent-gold-text)]">
+            <p className="font-fell text-xs font-semibold text-[var(--accent-gold-text)]">
               {isEn ? "Multi-Platform Breakdown" : "Rincian Multi-Platform"}
             </p>
             <h2
               id="game-detail-title"
-              className="font-cinzel text-lg sm:text-xl font-bold text-[var(--text-primary)] mt-0.5"
+              className="font-fell text-lg sm:text-xl font-bold text-[var(--text-primary)] mt-0.5"
             >
               {title}
             </h2>
@@ -127,7 +127,7 @@ export default function GameDetailModal({ title, onClose }) {
             <>
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-3">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+                  <span className="font-fell text-xs font-semibold text-[var(--text-muted)]">
                     {isEn
                       ? "Combined Cross-Platform Global Sales"
                       : "Total Penjualan Gabungan Lintas Platform"}
@@ -170,7 +170,7 @@ export default function GameDetailModal({ title, onClose }) {
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl overflow-hidden">
                 <div className="w-full overflow-x-auto">
                   <table className="w-full border-collapse text-left text-xs sm:text-sm">
-                    <thead className="bg-[var(--bg-inset)] border-b border-[var(--border-subtle)] font-cinzel text-xs text-[var(--text-primary)]">
+                    <thead className="bg-[var(--bg-inset)] border-b border-[var(--border-subtle)] font-fell text-xs text-[var(--text-primary)]">
                       <tr>
                         <th className="px-3 py-2.5">Platform</th>
                         <th className="px-3 py-2.5">{isEn ? "Ecosystem" : "Ekosistem"}</th>
@@ -191,10 +191,10 @@ export default function GameDetailModal({ title, onClose }) {
                           key={`${r.Rank}-${r.Platform}`}
                           className="hover:bg-[var(--bg-elevated)]"
                         >
-                          <td className="px-3 py-2.5 font-cinzel font-semibold text-[var(--text-primary)]">
+                          <td className="px-3 py-2.5 font-fell font-semibold text-[var(--text-primary)]">
                             {r.Platform}
                           </td>
-                          <td className="px-3 py-2.5 font-spectral text-[var(--text-muted)]">
+                          <td className="px-3 py-2.5 font-fell text-[var(--text-muted)]">
                             {r.Platform_Family}
                           </td>
                           <td className="px-3 py-2.5 text-right text-[var(--text-muted)]">
@@ -232,7 +232,7 @@ export default function GameDetailModal({ title, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] sm:min-h-[40px] px-5 py-2 font-cinzel text-sm font-semibold text-[var(--accent-gold-ink)] bg-[var(--accent-gold)] border border-[var(--accent-gold)] rounded-lg hover:bg-[var(--accent-gold-hover)]"
+            className="min-h-[44px] sm:min-h-[40px] px-5 py-2 font-fell text-sm font-semibold text-[var(--accent-gold-ink)] bg-[var(--accent-gold)] border border-[var(--accent-gold)] rounded-lg hover:bg-[var(--accent-gold-hover)]"
           >
             {isEn ? "Close Breakdown" : "Tutup Rincian"}
           </button>

@@ -87,7 +87,7 @@ export default function FilterBar() {
             <div className="flex-1 min-w-0">
               <label
                 htmlFor="filter-search"
-                className="block font-cinzel text-xs font-semibold text-[var(--text-primary)] mb-1.5"
+                className="block font-fell text-xs font-semibold text-[var(--text-primary)] mb-1.5"
               >
                 {isEn ? "Search Title / Publisher" : "Cari Judul / Publisher"}
               </label>
@@ -122,7 +122,7 @@ export default function FilterBar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-controls="filter-dimensions-panel"
-              className="lg:hidden min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 font-cinzel text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-xl hover:border-[var(--accent-gold)] shrink-0"
+              className="lg:hidden min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 font-fell text-sm font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-xl hover:border-[var(--accent-gold)] shrink-0"
             >
               <SlidersHorizontal
                 className="w-4 h-4 text-[var(--accent-gold-text)]"
@@ -146,7 +146,7 @@ export default function FilterBar() {
             <div className="lg:col-span-2 min-w-0">
               <label
                 htmlFor="filter-decade"
-                className="block font-cinzel text-xs font-semibold text-[var(--text-primary)] mb-1.5"
+                className="block font-fell text-xs font-semibold text-[var(--text-primary)] mb-1.5"
               >
                 {isEn ? "Decade" : "Dekade"}
               </label>
@@ -171,7 +171,7 @@ export default function FilterBar() {
             <div className="lg:col-span-2 min-w-0">
               <label
                 htmlFor="filter-year-from"
-                className="block font-cinzel text-xs font-semibold text-[var(--text-primary)] mb-1.5"
+                className="block font-fell text-xs font-semibold text-[var(--text-primary)] mb-1.5"
               >
                 {isEn ? "From Year" : "Dari Tahun"}
               </label>
@@ -196,7 +196,7 @@ export default function FilterBar() {
             <div className="lg:col-span-2 min-w-0">
               <label
                 htmlFor="filter-year-to"
-                className="block font-cinzel text-xs font-semibold text-[var(--text-primary)] mb-1.5"
+                className="block font-fell text-xs font-semibold text-[var(--text-primary)] mb-1.5"
               >
                 {isEn ? "To Year" : "Sampai Tahun"}
               </label>
@@ -221,7 +221,7 @@ export default function FilterBar() {
             <div className="lg:col-span-2 min-w-0">
               <label
                 htmlFor="filter-region"
-                className="block font-cinzel text-xs font-semibold text-[var(--text-primary)] mb-1.5"
+                className="block font-fell text-xs font-semibold text-[var(--text-primary)] mb-1.5"
               >
                 {isEn ? "Dominant Region" : "Wilayah Dominan"}
               </label>
@@ -306,7 +306,7 @@ export default function FilterBar() {
                 type="button"
                 onClick={resetFilters}
                 disabled={!hasActiveFilters}
-                className={`w-full min-h-[44px] sm:min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 font-cinzel text-sm font-semibold rounded-xl border transition-all duration-300 ${
+                className={`w-full min-h-[44px] sm:min-h-[40px] inline-flex items-center justify-center gap-2 px-4 py-2 font-fell text-sm font-semibold rounded-xl border transition-all duration-300 ${
                   hasActiveFilters
                     ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] border-[var(--accent-gold)] hover:bg-[var(--accent-gold-hover)]"
                     : "bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-subtle)] opacity-45 cursor-not-allowed"
@@ -325,7 +325,7 @@ export default function FilterBar() {
             role="group"
             aria-label={isEn ? "Quick analysis presets" : "Preset skenario analisis"}
           >
-            <span className="font-cinzel text-xs font-medium text-[var(--text-muted)] mr-1">
+            <span className="font-fell text-xs font-medium text-[var(--text-muted)] mr-1">
               {isEn ? "Quick scenarios:" : "Skenario cepat:"}
             </span>
             {presetList.map((preset) => (
@@ -333,7 +333,7 @@ export default function FilterBar() {
                 key={preset.id}
                 type="button"
                 onClick={() => applyPreset(preset.id)}
-                className="min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-cinzel text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-muted)] border border-[var(--border-control)] rounded-md hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] transition-colors"
+                className="min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-muted)] border border-[var(--border-control)] rounded-md hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)] transition-colors"
               >
                 {preset.label}
               </button>
@@ -342,7 +342,7 @@ export default function FilterBar() {
 
           {hasActiveFilters && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-cinzel text-xs font-medium text-[var(--text-muted)]">
+              <span className="font-fell text-xs font-medium text-[var(--text-muted)]">
                 {isEn ? "Active:" : "Aktif:"}
               </span>
               {activeFilters.map((filter) => (
@@ -351,7 +351,7 @@ export default function FilterBar() {
                   type="button"
                   onClick={filter.clear || filter.onClear}
                   aria-label={`${isEn ? "Remove filter" : "Hapus filter"} ${filter.label} ${filter.value}`}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-cinzel text-xs font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] transition-colors"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[30px] px-2.5 py-1 font-fell text-xs font-semibold bg-[var(--accent-gold)] text-[var(--accent-gold-ink)] rounded-md hover:bg-[var(--accent-gold-hover)] transition-colors"
                 >
                   <span>
                     {filter.label}: {filter.value}

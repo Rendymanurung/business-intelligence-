@@ -154,7 +154,7 @@ export default function DataTable() {
       className="space-y-3 scroll-mt-24"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+        <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
           {copy.sec05}
         </h2>
         <span className="text-xs text-[var(--text-muted)]">
@@ -167,7 +167,7 @@ export default function DataTable() {
       <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl overflow-hidden">
         <div className="p-5 border-b border-[var(--border-subtle)] flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h3 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+            <h3 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
               {tableMode === "titles"
                 ? isEn
                   ? "Combined Sales by Unique Title"
@@ -205,7 +205,7 @@ export default function DataTable() {
                 type="button"
                 onClick={() => handleModeSwitch("releases")}
                 aria-pressed={tableMode === "releases"}
-                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
                   tableMode === "releases"
                     ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -217,7 +217,7 @@ export default function DataTable() {
                 type="button"
                 onClick={() => handleModeSwitch("titles")}
                 aria-pressed={tableMode === "titles"}
-                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+                className={`min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
                   tableMode === "titles"
                     ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -230,7 +230,7 @@ export default function DataTable() {
             <div className="flex items-center gap-2">
               <label
                 htmlFor="table-page-size"
-                className="font-cinzel text-xs font-semibold text-[var(--text-muted)]"
+                className="font-fell text-xs font-semibold text-[var(--text-muted)]"
               >
                 {isEn ? "Rows:" : "Baris:"}
               </label>
@@ -251,7 +251,7 @@ export default function DataTable() {
               type="button"
               onClick={handleExportCsv}
               disabled={totalRows === 0}
-              className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-4 py-2 font-cinzel text-sm font-semibold rounded-lg border transition-colors ${
+              className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-4 py-2 font-fell text-sm font-semibold rounded-lg border transition-colors ${
                 totalRows > 0
                   ? "bg-transparent text-[var(--accent-gold-text)] border-[var(--accent-gold)] hover:bg-[var(--bg-elevated)]"
                   : "bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-subtle)] opacity-35 cursor-not-allowed"
@@ -282,7 +282,7 @@ export default function DataTable() {
                       key={col.key}
                       scope="col"
                       aria-sort={ariaSort}
-                      className={`px-4 py-3 font-cinzel text-xs font-semibold whitespace-nowrap ${stickyClass} ${
+                      className={`px-4 py-3 font-fell text-xs font-semibold whitespace-nowrap ${stickyClass} ${
                         isSorted
                           ? "bg-[var(--bg-header-sort)] text-[var(--accent-gold-text)]"
                           : "text-[var(--text-primary)]"
@@ -340,7 +340,7 @@ export default function DataTable() {
                       {formatInteger(row.Rank)}
                     </td>
                     <td className="px-4 py-3.5 whitespace-nowrap">
-                      <span className="inline-block px-2 py-0.5 font-cinzel text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-primary)] rounded-md border border-[var(--border-control)]">
+                      <span className="inline-block px-2 py-0.5 font-fell text-xs font-medium bg-[var(--bg-inset)] text-[var(--text-primary)] rounded-md border border-[var(--border-control)]">
                         {row.Platform}
                       </span>
                     </td>
@@ -437,7 +437,7 @@ export default function DataTable() {
               type="button"
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={safePage <= 1}
-              className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 font-cinzel text-sm font-semibold rounded-lg border transition-colors ${
+              className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 font-fell text-sm font-semibold rounded-lg border transition-colors ${
                 safePage > 1
                   ? "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-control)] hover:border-[var(--accent-gold)]"
                   : "bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-subtle)] opacity-35 cursor-not-allowed"
@@ -451,7 +451,7 @@ export default function DataTable() {
               type="button"
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={safePage >= totalPages}
-              className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 font-cinzel text-sm font-semibold rounded-lg border transition-colors ${
+              className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 font-fell text-sm font-semibold rounded-lg border transition-colors ${
                 safePage < totalPages
                   ? "bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-control)] hover:border-[var(--accent-gold)]"
                   : "bg-[var(--bg-inset)] text-[var(--text-muted)] border-[var(--border-subtle)] opacity-35 cursor-not-allowed"

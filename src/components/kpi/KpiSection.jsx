@@ -64,7 +64,7 @@ export default function KpiSection() {
       className="space-y-3 print-break-avoid scroll-mt-24"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+        <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
           {copy.sec01}
         </h2>
         <span className="text-xs text-[var(--text-muted)] font-fira tabular-nums">
@@ -78,17 +78,17 @@ export default function KpiSection() {
         <article className="lg:col-span-5 bg-[var(--bg-elevated)] border border-[var(--accent-gold)]/60 rounded-2xl p-6 shadow-[var(--gold-glow)] flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-cinzel text-sm font-semibold text-[var(--text-primary)]">
+              <h3 className="font-fell text-sm font-semibold text-[var(--text-primary)]">
                 {isEn ? "Total Global Sales" : "Total Penjualan Global"}
               </h3>
-              <span className="font-cinzel text-xs font-semibold text-white bg-[var(--accent-purple-fill)] rounded-md px-2.5 py-0.5 tabular-nums">
+              <span className="font-fell text-xs font-semibold text-white bg-[var(--accent-purple-fill)] rounded-md px-2.5 py-0.5 tabular-nums">
                 {formatPercent(summary.globalShareOfAll)} {isEn ? "market" : "pasar"}
               </span>
             </div>
 
             <p className="mt-3 font-fira text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--accent-gold-text)] tabular-nums">
               {formatMillions(summary.totalGlobal)}{" "}
-              <span className="font-spectral text-base font-normal text-[var(--text-muted)]">
+              <span className="font-fell text-base font-normal text-[var(--text-muted)]">
                 {copy.unitLabel}
               </span>
             </p>
@@ -154,7 +154,7 @@ export default function KpiSection() {
         <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
           <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 flex flex-col justify-between">
             <div>
-              <h3 className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+              <h3 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
                 {isEn ? "Total Game Releases" : "Total Rilis Game"}
               </h3>
               <p className="mt-2 font-fira text-2xl sm:text-[28px] font-semibold text-[var(--text-primary)] tabular-nums">
@@ -194,7 +194,7 @@ export default function KpiSection() {
 
           <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 flex flex-col justify-between">
             <div>
-              <h3 className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+              <h3 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
                 {isEn ? "Mean Sales / Release" : "Rata-rata Penjualan / Rilis"}
               </h3>
               <p className="mt-2 font-fira text-2xl sm:text-[28px] font-semibold text-[var(--text-primary)] tabular-nums">
@@ -224,10 +224,10 @@ export default function KpiSection() {
 
           <article className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-5 flex flex-col justify-between">
             <div>
-              <h3 className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+              <h3 className="font-fell text-xs font-semibold text-[var(--text-muted)]">
                 {isEn ? "Leading Genre" : "Genre Pemimpin"}
               </h3>
-              <p className="mt-2 font-cinzel text-xl sm:text-2xl font-bold text-[var(--text-primary)] truncate">
+              <p className="mt-2 font-fell text-xl sm:text-2xl font-bold text-[var(--text-primary)] truncate">
                 {summary.topGenre ? summary.topGenre.name : "-"}
               </p>
             </div>

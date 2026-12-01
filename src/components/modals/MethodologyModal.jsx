@@ -57,7 +57,7 @@ export default function MethodologyModal({ isOpen, onClose }) {
           <div>
             <h2
               id="methodology-modal-title"
-              className="font-cinzel text-lg font-bold text-[var(--text-primary)]"
+              className="font-fell text-lg font-bold text-[var(--text-primary)]"
             >
               {isEn
                 ? "Methodology, Validation & Data Limitations"
@@ -84,7 +84,7 @@ export default function MethodologyModal({ isOpen, onClose }) {
           {meta ? (
             <>
               <section>
-                <h3 className="font-cinzel text-base font-semibold text-[var(--accent-gold-text)] mb-3">
+                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-3">
                   {isEn ? "1. Dataset Inspection Summary" : "1. Ringkasan Inspeksi Dataset"}
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -137,7 +137,7 @@ export default function MethodologyModal({ isOpen, onClose }) {
               </section>
 
               <section>
-                <h3 className="font-cinzel text-base font-semibold text-[var(--accent-gold-text)] mb-2">
+                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-2">
                   {isEn ? "2. KPI Formulas & Aggregation Rules" : "2. Definisi Rumus KPI & Agregasi"}
                 </h3>
                 <ul className="space-y-2 list-disc pl-5 text-[var(--text-primary)]">
@@ -204,7 +204,7 @@ export default function MethodologyModal({ isOpen, onClose }) {
               </section>
 
               <section>
-                <h3 className="font-cinzel text-base font-semibold text-[var(--accent-gold-text)] mb-2">
+                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-2">
                   {isEn ? "3. Cleaning & Validation Notes" : "3. Catatan Validasi & Cleaning Otomatis"}
                 </h3>
                 <ul className="space-y-2 list-disc pl-5 text-[var(--text-primary)]">
@@ -232,7 +232,7 @@ export default function MethodologyModal({ isOpen, onClose }) {
               </section>
 
               <section>
-                <h3 className="font-cinzel text-base font-semibold text-[var(--accent-gold-text)] mb-2">
+                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-2">
                   {isEn
                     ? "4. Limitations & Uncertainty"
                     : "4. Keterbatasan Data & Ketidakpastian (Limitations & Uncertainty)"}
@@ -304,7 +304,7 @@ export default function MethodologyModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] sm:min-h-[40px] px-5 py-2 font-cinzel text-sm font-semibold text-[var(--accent-gold-ink)] bg-[var(--accent-gold)] border border-[var(--accent-gold)] rounded-lg hover:bg-[var(--accent-gold-hover)] transition-colors"
+            className="min-h-[44px] sm:min-h-[40px] px-5 py-2 font-fell text-sm font-semibold text-[var(--accent-gold-ink)] bg-[var(--accent-gold)] border border-[var(--accent-gold)] rounded-lg hover:bg-[var(--accent-gold-hover)] transition-colors"
           >
             {isEn ? "Close Summary" : "Tutup Ringkasan"}
           </button>

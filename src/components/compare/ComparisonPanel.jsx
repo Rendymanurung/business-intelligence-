@@ -146,7 +146,7 @@ export default function ComparisonPanel() {
       className="space-y-4 scroll-mt-24"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-cinzel text-base sm:text-lg font-semibold text-[var(--text-primary)]">
+        <h2 className="font-fell text-base sm:text-lg font-semibold text-[var(--text-primary)]">
           {isEn ? "Segment Comparison A vs B" : "Komparasi Segmen A vs B"}
         </h2>
         <span className="text-xs text-[var(--text-muted)]">
@@ -171,7 +171,7 @@ export default function ComparisonPanel() {
                   type="button"
                   onClick={() => handleDimensionChange(dim.key)}
                   aria-pressed={active}
-                  className={`min-h-[40px] sm:min-h-[34px] px-3 py-1 rounded-xl font-cinzel text-xs font-semibold border transition-colors ${
+                  className={`min-h-[40px] sm:min-h-[34px] px-3 py-1 rounded-xl font-fell text-xs font-semibold border transition-colors ${
                     active
                       ? "bg-[var(--accent-gold)] border-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
                       : "bg-[var(--bg-inset)] border-[var(--border-control)] text-[var(--text-muted)] hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]"
@@ -192,7 +192,7 @@ export default function ComparisonPanel() {
               type="button"
               onClick={() => setScope("all")}
               aria-pressed={scope === "all"}
-              className={`min-h-[34px] px-3 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+              className={`min-h-[34px] px-3 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
                 scope === "all"
                   ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -204,7 +204,7 @@ export default function ComparisonPanel() {
               type="button"
               onClick={() => setScope("filtered")}
               aria-pressed={scope === "filtered"}
-              className={`min-h-[34px] px-3 py-1 font-cinzel text-xs font-semibold rounded-md transition-colors ${
+              className={`min-h-[34px] px-3 py-1 font-fell text-xs font-semibold rounded-md transition-colors ${
                 scope === "filtered"
                   ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -221,7 +221,7 @@ export default function ComparisonPanel() {
           <div className="md:col-span-5">
             <label
               htmlFor="compare-entity-a"
-              className="flex items-center gap-2 font-cinzel text-xs font-semibold text-[var(--text-primary)] mb-1.5"
+              className="flex items-center gap-2 font-fell text-xs font-semibold text-[var(--text-primary)] mb-1.5"
             >
               <span
                 className="w-2.5 h-2.5 rounded-sm shrink-0"
@@ -263,7 +263,7 @@ export default function ComparisonPanel() {
           <div className="md:col-span-5">
             <label
               htmlFor="compare-entity-b"
-              className="flex items-center gap-2 font-cinzel text-xs font-semibold text-[var(--text-primary)] mb-1.5"
+              className="flex items-center gap-2 font-fell text-xs font-semibold text-[var(--text-primary)] mb-1.5"
             >
               <span
                 className="w-2.5 h-2.5 rounded-sm shrink-0"
@@ -293,7 +293,7 @@ export default function ComparisonPanel() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
           <div className="bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
-            <p className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+            <p className="font-fell text-xs font-semibold text-[var(--text-muted)]">
               {isEn ? "Total Global Sales" : "Total Penjualan Global"}
             </p>
             <div className="space-y-1 font-fira text-sm tabular-nums">
@@ -328,7 +328,7 @@ export default function ComparisonPanel() {
           </div>
 
           <div className="bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
-            <p className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+            <p className="font-fell text-xs font-semibold text-[var(--text-muted)]">
               {isEn ? "Game Releases" : "Jumlah Rilis Game"}
             </p>
             <div className="space-y-1 font-fira text-sm tabular-nums">
@@ -353,7 +353,7 @@ export default function ComparisonPanel() {
           </div>
 
           <div className="bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
-            <p className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+            <p className="font-fell text-xs font-semibold text-[var(--text-muted)]">
               {isEn ? "Mean / Median Sales" : "Rata-rata & Median / Rilis"}
             </p>
             <div className="space-y-1 font-fira text-sm tabular-nums">
@@ -378,7 +378,7 @@ export default function ComparisonPanel() {
           </div>
 
           <div className="bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl p-4 space-y-2">
-            <p className="font-cinzel text-xs font-semibold text-[var(--text-muted)]">
+            <p className="font-fell text-xs font-semibold text-[var(--text-muted)]">
               {isEn ? "Strongest Genre" : "Genre Pemimpin"}
             </p>
             <div className="space-y-1 text-sm">
@@ -386,7 +386,7 @@ export default function ComparisonPanel() {
                 <span className="truncate font-fira text-[var(--accent-gold-text)] font-semibold">
                   {entityA}
                 </span>
-                <span className="font-cinzel font-semibold text-[var(--text-primary)] truncate">
+                <span className="font-fell font-semibold text-[var(--text-primary)] truncate">
                   {statsA.topGenre}
                 </span>
               </div>
@@ -394,7 +394,7 @@ export default function ComparisonPanel() {
                 <span className="truncate font-fira text-[var(--accent-purple-text)] font-semibold">
                   {entityB}
                 </span>
-                <span className="font-cinzel font-semibold text-[var(--text-primary)] truncate">
+                <span className="font-fell font-semibold text-[var(--text-primary)] truncate">
                   {statsB.topGenre}
                 </span>
               </div>
