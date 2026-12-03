@@ -28,29 +28,16 @@ export default function Header({ onOpenMethodology }) {
   return (
     <>
       <header className="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-        <div className="w-full px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-            <h1 className="font-fell text-xl sm:text-2xl font-bold leading-tight text-[var(--text-primary)] truncate">
-              {copy.appTitle}
-            </h1>
+        <div className="w-full px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col gap-2.5 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-3">
+          <h1 className="font-fell text-xl sm:text-2xl font-bold leading-tight text-[var(--text-primary)] text-center xl:col-start-2 xl:row-start-1 xl:justify-self-center">
+            {copy.appTitle}
+          </h1>
 
-            {!loading && rawData.length > 0 && (
-              <div className="text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1 font-fira tabular-nums shrink-0">
-                <span className="font-semibold text-[var(--text-primary)]">
-                  {formatInteger(filteredData.length)}
-                </span>{" "}
-                <span>
-                  / {formatInteger(rawData.length)} {copy.releases}
-                </span>
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2 shrink-0">
+          <div className="flex justify-center xl:justify-start xl:col-start-1 xl:row-start-1 xl:justify-self-start min-w-0">
             <nav
               aria-label={isEn ? "Dashboard view switcher" : "Pengalih tampilan dashboard"}
               role="tablist"
-              className="no-print inline-flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-0.5"
+              className="no-print inline-flex flex-wrap justify-center items-center gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-0.5"
             >
               {viewTabs.map((tab) => {
                 const isActive =
@@ -75,36 +62,47 @@ export default function Header({ onOpenMethodology }) {
                 );
               })}
             </nav>
+          </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={onOpenMethodology}
-                className="no-print inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold text-[var(--accent-gold-text)] bg-transparent border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--bg-elevated)] transition-colors"
-              >
-                <BookOpen
-                  className="w-3.5 h-3.5 text-[var(--accent-gold-text)] shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{isEn ? "Methodology" : "Metodologi"}</span>
-              </button>
+          <div className="flex flex-wrap items-center justify-center xl:justify-end xl:col-start-3 xl:row-start-1 xl:justify-self-end gap-1.5 shrink-0">
+            {!loading && rawData.length > 0 && (
+              <div className="text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-lg px-2.5 py-1 font-fira tabular-nums shrink-0">
+                <span className="font-semibold text-[var(--text-primary)]">
+                  {formatInteger(filteredData.length)}
+                </span>{" "}
+                <span>
+                  / {formatInteger(rawData.length)} {copy.releases}
+                </span>
+              </div>
+            )}
 
-              <button
-                ref={settingsBtnRef}
-                type="button"
-                onClick={() => setSettingsOpen(true)}
-                aria-haspopup="dialog"
-                aria-expanded={settingsOpen}
-                aria-label={copy.settings}
-                className="no-print inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-xl hover:border-[var(--accent-gold)] hover:bg-[var(--bg-elevated)] transition-colors"
-              >
-                <Settings
-                  className="w-3.5 h-3.5 text-[var(--accent-gold-text)] shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{copy.settings}</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onOpenMethodology}
+              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold text-[var(--accent-gold-text)] bg-transparent border border-[var(--accent-gold)] rounded-xl hover:bg-[var(--bg-elevated)] transition-colors"
+            >
+              <BookOpen
+                className="w-3.5 h-3.5 text-[var(--accent-gold-text)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>{isEn ? "Methodology" : "Metodologi"}</span>
+            </button>
+
+            <button
+              ref={settingsBtnRef}
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={settingsOpen}
+              aria-label={copy.settings}
+              className="no-print inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[34px] px-3 py-1 font-fell text-xs font-semibold text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-control)] rounded-xl hover:border-[var(--accent-gold)] hover:bg-[var(--bg-elevated)] transition-colors"
+            >
+              <Settings
+                className="w-3.5 h-3.5 text-[var(--accent-gold-text)] shrink-0"
+                aria-hidden="true"
+              />
+              <span>{copy.settings}</span>
+            </button>
           </div>
         </div>
       </header>
