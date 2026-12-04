@@ -28,8 +28,8 @@ export default function Header({ onOpenMethodology }) {
   return (
     <>
       <header className="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-        <div className="w-full px-3 sm:px-5 lg:px-6 py-2.5 flex flex-col gap-2.5 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-3">
-          <h1 className="font-fell text-xl sm:text-2xl font-bold leading-tight text-[var(--text-primary)] text-center xl:col-start-2 xl:row-start-1 xl:justify-self-center">
+        <div className="w-full px-3 sm:px-5 lg:px-6 py-5 sm:py-6 min-h-[88px] sm:min-h-[96px] flex flex-col gap-3 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:items-center xl:gap-4">
+          <h1 className="font-fell text-2xl sm:text-[28px] lg:text-[30px] font-bold leading-tight text-[var(--text-primary)] text-center xl:col-start-2 xl:row-start-1 xl:justify-self-center">
             {copy.appTitle}
           </h1>
 
