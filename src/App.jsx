@@ -177,9 +177,17 @@ function DashboardContent() {
               : "Dashboard Business Intelligence Penjualan Video Game Global (1980 sampai 2016)"}
           </p>
           <p className="font-fira">
-            {isEn
-              ? "Dataset: public/data/dataset.json (16,322 rows)"
-              : "Dataset: public/data/dataset.json (16.322 baris)"}
+            Dataset:{" "}
+            <a
+              href="https://www.kaggle.com/code/snanilim/video-games-sales-analysis-and-visualization"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--accent-gold-text)] underline decoration-[var(--border-control)] underline-offset-2 hover:text-[var(--text-primary)] hover:decoration-[var(--accent-gold)] transition-colors"
+            >
+              {isEn
+                ? "Kaggle Video Games Sales (16,322 rows)"
+                : "Kaggle Video Games Sales (16.322 baris)"}
+            </a>
           </p>
         </div>
       </footer>
