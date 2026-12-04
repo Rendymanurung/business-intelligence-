@@ -48,7 +48,7 @@ function DashboardContent() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200">
       <Header onOpenMethodology={() => setMethodologyOpen(true)} />
-      <FilterBar />
+      {!showIdeas && <FilterBar />}
 
       <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-3 flex flex-col gap-3">
         {loading && (
@@ -108,7 +108,7 @@ function DashboardContent() {
           <Suspense
             fallback={
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-6 text-sm text-[var(--text-muted)]">
-                {isEn ? "Preparing business idea insights..." : "Menyiapkan analisis ide bisnis..."}
+                {isEn ? "Loading business idea cards..." : "Menyiapkan kartu ide bisnis..."}
               </div>
             }
           >

@@ -10,10 +10,8 @@ import {
   aggregateTopPlatforms,
   aggregateTopPublishers,
   aggregateTopTitles,
-  computeBusinessIdeas,
   computeComparisonData,
   computePeriodComparison,
-  evaluateNicheOpportunity,
   formatCompactMillions,
   inspectDatasetMeta,
   matchesSalesTier,
@@ -109,40 +107,6 @@ assert.ok(eraComp.salesDeltaPct < 0);
 const rangeComp = computePeriodComparison(data, "2006", "2009");
 assert.equal(rangeComp.label, "vs 2002-2005");
 assert.ok(rangeComp.salesDeltaPct > 0);
-
-const ideas = computeBusinessIdeas(data);
-assert.equal(ideas.totalRecords, 16322);
-assert.ok(ideas.highYieldGenre && ideas.highYieldGenre.avgSales > 0.7);
-assert.ok(ideas.saturatedGenre && ideas.saturatedGenre.count > 0);
-assert.equal(ideas.topJpGenre.name, "Role-Playing");
-assert.ok(ideas.topEuGenre && ideas.topEuGenre.euPct > 25);
-assert.equal(
-  ideas.multiPlatform.singleCount + ideas.multiPlatform.multiCount,
-  11357
-);
-assert.ok(ideas.multiPlatform.upliftMultiplier > 2);
-assert.equal(ideas.topConsole.name, "PS2");
-assert.ok(ideas.efficientConsole && ideas.efficientConsole.avgSales > 0);
-assert.equal(ideas.topEfficiencyPublisher.name, "Nintendo");
-assert.ok(ideas.topVolumePublisher && ideas.topVolumePublisher.count > 0);
-assert.ok(Math.abs(ideas.pareto.top10PctShare - 58.9) < 0.2);
-
-const nicheRpg = evaluateNicheOpportunity(data, {
-  genre: "Role-Playing",
-  family: "Nintendo",
-  region: "JP",
-});
-assert.ok(nicheRpg.count > 100);
-assert.ok(nicheRpg.hitRatePct > 15);
-assert.equal(nicheRpg.topTitles.length, 3);
-assert.ok(["strong", "moderate", "niche"].includes(nicheRpg.verdictKey));
-
-const emptyNiche = evaluateNicheOpportunity([], {
-  genre: "Sports",
-  family: "PC",
-  region: "JP",
-});
-assert.equal(emptyNiche.verdictKey, "empty");
 
 assert.equal(formatCompactMillions(0.42), "0,42 jt");
 assert.equal(formatCompactMillions(42.5), "42,5 jt");

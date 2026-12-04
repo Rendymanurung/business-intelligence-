@@ -13,7 +13,7 @@ Dashboard analitik interaktif berbasis React, Vite, Tailwind CSS, dan Recharts u
    - Mengelola filter global multi-dimensi (`Year`, `Decade`, multi-select `Genre`, `Platform`, `Platform_Family`, `Publisher`, `Dominant_Region`, `SalesTier`, serta `Search`), preferensi tema (`dark`/`light`), bahasa UI (`id`/`en`), dan mode navigasi tampilan (`all`/`overview`/`segments`/`compare`/`table`).
    - Memisahkan subset data untuk tiap grafik cross-filter agar klik pada salah satu elemen menyoroti pilihan tanpa menghapus opsi perbandingan lain di grafik yang sama.
 3. **Utilitas Agregasi, Tema, & Ekspor (`src/utils/`)**
-   - `src/utils/formatters.js`: menghitung KPI, agregasi per tahun/genre/ekosistem/konsol/publisher, komparasi dua entitas (`computeComparisonData`), mesin strategi bisnis & simulator validasi ceruk (`computeBusinessIdeas`, `evaluateNicheOpportunity`), partisi Pareto (`SALES_TIERS`), inspeksi dataset otomatis, serta ekspor CSV ber-BOM UTF-8.
+   - `src/utils/formatters.js`: menghitung KPI, agregasi per tahun/genre/ekosistem/konsol/publisher, komparasi dua entitas (`computeComparisonData`), partisi Pareto (`SALES_TIERS`), inspeksi dataset otomatis, serta ekspor CSV ber-BOM UTF-8.
    - `src/utils/exportChart.js`: mengekspor grafik SVG Recharts menjadi berkas PNG 2x siap presentasi (`exportChartAsPng`) lengkap dengan resolusi variabel tema aktif.
    - `src/utils/i18n.js`: kamus label antarmuka dwibahasa (`id` / `en`).
 4. **Komponen Antarmuka Modular (`src/components/`)**
@@ -22,7 +22,7 @@ Dashboard analitik interaktif berbasis React, Vite, Tailwind CSS, dan Recharts u
    - `charts/`: `SalesTrendChart.jsx`, `PlatformShareChart.jsx`, `GenreSalesChart.jsx`, `PublisherPerformanceChart.jsx`, `PlatformTopChart.jsx`, dan `TopHitsParetoCard.jsx` disusun pada tata letak **Bento Grid 3x2** dalam satu halaman layar awal tanpa harus scroll ke bawah; tiap kartu dilengkapi tombol ekspor PNG dan ikon tanda seru untuk menampilkan ringkasan temuan dinamis dalam popover.
    - `compare/ComparisonPanel.jsx`: studio komparasi berdampingan **A vs B** lintas dimensi (`Platform_Family`, `Platform`, `Genre`, `Publisher`, `Decade`) dengan KPI selisih, grafik batang regional, dan lintasan tren tahunan.
    - `table/DataTable.jsx`: tabel interaktif dengan mode `Per Rilis` vs `Per Judul (Rollup)`, sorting kolom, lompat halaman, dan Export Filtered CSV.
-   - `ideas/BusinessIdeasPanel.jsx`: tab **Ide Bisnis** berisi simulator validasi konsep game baru (kombinasi genre, ekosistem, dan fokus wilayah lengkap dengan tolok ukur historis & hit rate) serta 6 kartu strategi bisnis berbasis data dengan aksi terapkan filter langsung ke dashboard.
+   - `ideas/BusinessIdeasPanel.jsx` & `src/data/businessIdeas.js`: tab **Ide Bisnis** berisi 4 kartu galeri ide bisnis yang mendukung unggah/seret foto dan pengeditan judul maupun deskripsi secara langsung (tersimpan di `localStorage`) maupun melalui berkas data `src/data/businessIdeas.js`.
    - `modals/MethodologyModal.jsx` & `modals/GameDetailModal.jsx`: modal metodologi serta rincian multi-platform yang dapat ditutup dengan tombol tutup, klik backdrop, maupun tombol `Escape`.
 
 ## Cara Menjalankan Aplikasi
