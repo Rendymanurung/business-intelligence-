@@ -154,7 +154,7 @@ function IdeaCard({ card, isEn, override, onUpdateCard, onResetCard }) {
         }}
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
-        className="relative aspect-[4/3] w-full bg-[var(--bg-inset)] border-b border-[var(--border-subtle)] group shrink-0"
+        className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-inset)] border-b border-[var(--border-subtle)] group shrink-0"
       >
         <input
           ref={fileInputRef}
@@ -173,7 +173,7 @@ function IdeaCard({ card, isEn, override, onUpdateCard, onResetCard }) {
             <img
               src={activeImage}
               alt={activeTitle}
-              className="w-full h-full object-cover block"
+              className="absolute inset-0 w-full h-full object-cover object-center block"
             />
             <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
               <button
@@ -199,7 +199,7 @@ function IdeaCard({ card, isEn, override, onUpdateCard, onResetCard }) {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className={`w-full h-full p-4 flex flex-col items-center justify-center text-center transition-colors ${
+            className={`absolute inset-0 w-full h-full p-4 flex flex-col items-center justify-center text-center transition-colors ${
               dragOver ? "bg-[var(--bg-elevated)]" : "hover:bg-[var(--bg-elevated)]/45"
             }`}
           >
@@ -364,7 +364,7 @@ export default function BusinessIdeasPanel() {
       aria-label={isEn ? "Business ideas showcase" : "Kartu ide bisnis"}
       className="flex-1 flex flex-col justify-center"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 w-full items-stretch">
         {DEFAULT_BUSINESS_IDEAS.map((card) => (
           <IdeaCard
             key={card.id}
