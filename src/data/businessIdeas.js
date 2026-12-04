@@ -5,13 +5,13 @@ export const DEFAULT_BUSINESS_IDEAS = [
     id: "idea-1",
     slotLabelId: "Ide 01",
     slotLabelEn: "Idea 01",
-    image: "",
-    titleId: "Ide Bisnis 1",
-    titleEn: "Business Idea 1",
+    image: "/images/retro-game-store.jpg",
+    titleId: "Retro Game Store",
+    titleEn: "Retro Game Store",
     descriptionId:
-      "Tambahkan foto konsep untuk ide pertama Anda di atas, lalu tuliskan deskripsi konsep produk, target pasar, serta nilai jual utamanya di sini.",
+      "Toko ritel fisik khusus game klasik, kaset/kartrid orisinal, dan konsol legendaris (PS2, Nintendo DS, Wii, GBA). Menggabungkan model bisnis jual-beli, tukar-tambah, etalase koleksi langka, dan ruang komunitas kolektor.",
     descriptionEn:
-      "Upload a concept photo above for your first idea, then describe the product concept, target audience, and key value proposition here.",
+      "Specialty retail store for classic physical games, original cartridges, and legacy consoles (PS2, Nintendo DS, Wii, GBA). Combines buy-sell-trade services, rare collector showcases, and community events.",
   },
   {
     id: "idea-2",
