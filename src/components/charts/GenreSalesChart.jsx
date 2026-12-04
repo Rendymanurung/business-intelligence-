@@ -148,7 +148,7 @@ export default function GenreSalesChart() {
       exportFilename="performa_genre.png"
       insight={insight}
     >
-      <div className="h-[195px] flex flex-col justify-between">
+      <div className="flex-1 min-h-[215px] flex flex-col gap-1.5">
         {viewMode === "regional" && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[var(--text-primary)]">
             {regionBars.map((r) => (
@@ -164,7 +164,7 @@ export default function GenreSalesChart() {
           </div>
         )}
 
-        <div className={`${viewMode === "regional" ? "h-[174px]" : "h-[195px]"} w-full`}>
+        <div className="flex-1 min-h-[190px] w-full">
           {genreData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               {viewMode === "global" ? (
@@ -172,7 +172,7 @@ export default function GenreSalesChart() {
                   data={genreData}
                   layout="vertical"
                   margin={{ top: 2, right: 44, left: -4, bottom: 0 }}
-                  barSize={10}
+                  barSize={14}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" horizontal={false} />
                   <XAxis
@@ -252,7 +252,7 @@ export default function GenreSalesChart() {
                   data={genreData}
                   layout="vertical"
                   margin={{ top: 2, right: 8, left: -4, bottom: 0 }}
-                  barSize={10}
+                  barSize={14}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" horizontal={false} />
                   <XAxis

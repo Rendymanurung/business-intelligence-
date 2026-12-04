@@ -93,14 +93,14 @@ export default function PlatformTopChart() {
       exportFilename="konsol_terlaris.png"
       insight={insight}
     >
-      <div className="h-[195px] w-full">
+      <div className="flex-1 min-h-[215px] w-full">
         {platformData.length > 0 ? (
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={platformData}
               layout="vertical"
               margin={{ top: 2, right: 44, left: -4, bottom: 0 }}
-              barSize={12}
+              barSize={15}
             >
               <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" horizontal={false} />
               <XAxis

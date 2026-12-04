@@ -156,8 +156,9 @@ export default function TopHitsParetoCard() {
     >
       {viewMode === "hits" ? (
         topTitles.length > 0 ? (
-          <div className="h-[195px] overflow-y-auto space-y-1 pr-0.5">
-            {topTitles.map((game, idx) => {
+          <div className="relative flex-1 min-h-[215px]">
+            <div className="xl:absolute xl:inset-0 h-[230px] xl:h-auto overflow-y-auto space-y-1.5 pr-0.5">
+              {topTitles.map((game, idx) => {
               const widthPct = Math.max(4, (game.Global_Sales / maxTitleSales) * 100);
               return (
                 <button
@@ -197,14 +198,15 @@ export default function TopHitsParetoCard() {
                 </button>
               );
             })}
+            </div>
           </div>
         ) : (
-          <div className="h-[195px] flex items-center justify-center text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
+          <div className="flex-1 min-h-[215px] flex items-center justify-center text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
             {isEn ? "No matching titles." : "Tidak ada judul untuk filter aktif."}
           </div>
         )
       ) : (
-        <div className="h-[195px] flex flex-col justify-between">
+        <div className="flex-1 min-h-[215px] flex flex-col justify-between gap-1.5">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10.5px] text-[var(--text-primary)]">
             <span className="inline-flex items-center gap-1">
               <span
@@ -224,7 +226,7 @@ export default function TopHitsParetoCard() {
             </span>
           </div>
 
-          <div className="h-[140px] w-full">
+          <div className="flex-1 min-h-[160px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={pareto.tiers}

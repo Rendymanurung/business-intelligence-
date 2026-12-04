@@ -136,8 +136,8 @@ export default function PlatformShareChart() {
       insight={insight}
     >
       {familyData.length > 0 ? (
-        <div className="h-[195px] grid grid-cols-12 items-center gap-2">
-          <div className="col-span-5 h-[175px] relative">
+        <div className="flex-1 min-h-[210px] grid grid-cols-12 items-center gap-2.5">
+          <div className="col-span-5 h-full min-h-[195px] relative">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                 <Pie
@@ -228,7 +228,7 @@ export default function PlatformShareChart() {
           </div>
 
           <div
-            className="col-span-7 space-y-1 max-h-[190px] overflow-y-auto pr-0.5"
+            className="col-span-7 space-y-1.5 max-h-full overflow-y-auto pr-0.5"
             role="group"
             aria-label={isEn ? "Select platform ecosystems" : "Pilih ekosistem platform"}
           >
@@ -242,7 +242,7 @@ export default function PlatformShareChart() {
                   type="button"
                   onClick={() => togglePlatformFamily(entry.name)}
                   aria-pressed={active}
-                  className={`w-full min-h-[28px] flex items-center justify-between gap-1.5 px-2 py-0.5 rounded-lg border text-left text-[11px] transition-colors ${
+                  className={`w-full min-h-[30px] flex items-center justify-between gap-1.5 px-2.5 py-1 rounded-lg border text-left text-[11px] transition-colors ${
                     active
                       ? "bg-[var(--bg-elevated)] border-[var(--accent-gold)] text-[var(--text-primary)] font-semibold"
                       : dimmed
@@ -267,7 +267,7 @@ export default function PlatformShareChart() {
           </div>
         </div>
       ) : (
-        <div className="h-[195px] flex items-center justify-center text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
+        <div className="flex-1 min-h-[210px] flex items-center justify-center text-xs text-[var(--text-muted)] bg-[var(--bg-inset)] rounded-xl border border-dashed border-[var(--border-subtle)]">
           {isEn
             ? "No ecosystem data for active filters."
             : "Tidak ada data ekosistem untuk filter aktif."}

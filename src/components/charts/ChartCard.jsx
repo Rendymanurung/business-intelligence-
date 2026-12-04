@@ -62,10 +62,10 @@ export default function ChartCard({
 
   return (
     <article
-      className={`bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-w-0 transition-colors duration-300 hover:border-[var(--border-control)] ${className}`}
+      className={`h-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between min-w-0 transition-colors duration-300 hover:border-[var(--border-control)] ${className}`}
     >
-      <div>
-        <div className="flex items-start justify-between gap-2 mb-2.5">
+      <div className="flex-1 flex flex-col min-h-0">
+        <div className="flex items-start justify-between gap-2 mb-2.5 shrink-0">
           <div className="min-w-0">
             <h3
               title={title}
@@ -160,7 +160,7 @@ export default function ChartCard({
           )}
         </div>
 
-        <div ref={chartContainerRef} className="w-full min-w-0">
+        <div ref={chartContainerRef} className="w-full min-w-0 flex-1 flex flex-col min-h-0">
           {children}
         </div>
       </div>

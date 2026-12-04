@@ -48,7 +48,7 @@ function DashboardContent() {
       <Header onOpenMethodology={() => setMethodologyOpen(true)} />
       <FilterBar />
 
-      <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-3 space-y-3">
+      <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-3 flex flex-col gap-3">
         {loading && (
           <div
             role="status"
@@ -140,7 +140,9 @@ function DashboardContent() {
 
                 <section
                   aria-label={isEn ? "Executive charts grid" : "Grid grafik analitik utama"}
-                  className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 print-break-avoid"
+                  className={`${
+                    !showTable ? "flex-1 xl:grid-rows-2" : ""
+                  } grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 print-break-avoid`}
                 >
                   <SalesTrendChart />
                   <PlatformShareChart />

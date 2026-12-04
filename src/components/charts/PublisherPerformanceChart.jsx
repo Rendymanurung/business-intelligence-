@@ -145,7 +145,7 @@ export default function PublisherPerformanceChart() {
       exportFilename="strategi_publisher.png"
       insight={insight}
     >
-      <div className="h-[195px] flex flex-col justify-between">
+      <div className="flex-1 min-h-[210px] flex flex-col gap-1.5">
         {publisherData.length > 0 && (
           <div className="flex items-center justify-between gap-2 text-[10.5px] text-[var(--text-muted)]">
             <div className="flex items-center gap-2.5 min-w-0 truncate">
@@ -211,7 +211,7 @@ export default function PublisherPerformanceChart() {
           </div>
         )}
 
-        <div className="h-[164px] w-full">
+        <div className="flex-1 min-h-[180px] w-full">
           {publisherData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 22, right: 26, bottom: 4, left: -6 }}>

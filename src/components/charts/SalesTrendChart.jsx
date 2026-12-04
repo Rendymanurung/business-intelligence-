@@ -202,7 +202,7 @@ export default function SalesTrendChart() {
       exportFilename="tren_penjualan_tahunan.png"
       insight={insight}
     >
-      <div className="h-[195px] flex flex-col justify-between">
+      <div className="flex-1 min-h-[210px] flex flex-col gap-1.5">
         {viewMode === "regional" ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[var(--text-primary)]">
             {regionSeries.map((series) => (
@@ -237,7 +237,7 @@ export default function SalesTrendChart() {
           </div>
         )}
 
-        <div className="h-[172px] w-full">
+        <div className="flex-1 min-h-[185px] w-full">
           {yearlyData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
               {viewMode === "regional" ? (
