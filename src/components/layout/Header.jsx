@@ -23,7 +23,7 @@ export default function Header({ onOpenMethodology }) {
     { id: "charts", label: copy.navCharts },
     { id: "compare", label: copy.navCompare },
     { id: "table", label: copy.navTable },
-    { id: "explore3d", label: copy.navExplore3d },
+    { id: "ideas", label: copy.navIdeas },
   ];
 
   return (
@@ -52,7 +52,7 @@ export default function Header({ onOpenMethodology }) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveView(tab.id)}
-                    className={`min-h-[38px] sm:min-h-[32px] px-2.5 sm:px-3 py-1 rounded-lg font-fell text-xs font-semibold transition-colors ${
+                    className={`min-h-[38px] sm:min-h-[32px] px-2 sm:px-2.5 py-1 rounded-lg font-fell text-xs font-semibold transition-colors whitespace-nowrap ${
                       isActive
                         ? "bg-[var(--accent-gold)] text-[var(--accent-gold-ink)]"
                         : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

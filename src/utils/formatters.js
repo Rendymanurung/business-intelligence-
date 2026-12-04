@@ -754,180 +754,159 @@ export function exportRowsToCsv(rows, filename = "vgsales_filtered.csv") {
   URL.revokeObjectURL(url);
 }
 
-const DECADE_SEQUENCE = ["1980s", "1990s", "2000s", "2010s"];
+const REGION_FIELD_BY_KEY = {
+  NA: "NA_Sales",
+  EU: "EU_Sales",
+  JP: "JP_Sales",
+  Other: "Other_Sales",
+};
 
-export function aggregateGenreDecadeMatrix(records) {
+export function computeBusinessIdeas(records) {
   if (!records || records.length === 0) {
-    return { genres: [], decades: [], cells: [], maxCellSales: 0, totalGlobal: 0 };
+    return null;
   }
 
-  const genreTotals = new Map();
-  const decadeSet = new Set();
-  const cellMap = new Map();
-  let totalGlobal = 0;
+  const genreStats = aggregateByGenre(records);
+  const minSampleGenre = Math.min(20, Math.max(2, Math.floor(records.length * 0.01)));
+  const qualifiedGenres = genreStats.filter((g) => g.count >= minSampleGenre);
+  const genrePool = qualifiedGenres.length > 0 ? qualifiedGenres : genreStats;
 
-  for (let i = 0; i < records.length; i += 1) {
-    const r = records[i];
-    const genre = r.Genre || "Unknown";
-    const decade = r.Decade || "Unknown";
-    const g = Number(r.Global_Sales) || 0;
-    const na = Number(r.NA_Sales) || 0;
-    const eu = Number(r.EU_Sales) || 0;
-    const jp = Number(r.JP_Sales) || 0;
-    const other = Number(r.Other_Sales) || 0;
+  const highYieldGenre = [...genrePool].sort((a, b) => b.avgSales - a.avgSales)[0] || null;
+  const medianGenreCount = computeMedian(genrePool.map((g) => g.count));
+  const crowdedPool = genrePool.filter((g) => g.count >= medianGenreCount);
+  const saturatedGenre =
+    [...(crowdedPool.length > 0 ? crowdedPool : genrePool)].sort(
+      (a, b) => a.avgSales - b.avgSales
+    )[0] || null;
 
-    totalGlobal += g;
-    genreTotals.set(genre, (genreTotals.get(genre) || 0) + g);
-    decadeSet.add(decade);
+  const topJpGenre = [...genrePool].sort((a, b) => b.jpPct - a.jpPct)[0] || null;
+  const topEuGenre = [...genrePool].sort((a, b) => b.euPct - a.euPct)[0] || null;
 
-    const key = `${genre}::${decade}`;
-    let cell = cellMap.get(key);
-    if (!cell) {
-      cell = {
-        genre,
-        decade,
-        globalSales: 0,
-        naSales: 0,
-        euSales: 0,
-        jpSales: 0,
-        otherSales: 0,
-        count: 0,
-      };
-      cellMap.set(key, cell);
+  const rollups = aggregateAllTitleRollups(records);
+  let singleCount = 0;
+  let singleSum = 0;
+  let multiCount = 0;
+  let multiSum = 0;
+  for (const t of rollups) {
+    if (t.releaseCount > 1) {
+      multiCount += 1;
+      multiSum += t.Global_Sales;
+    } else {
+      singleCount += 1;
+      singleSum += t.Global_Sales;
     }
-    cell.globalSales += g;
-    cell.naSales += na;
-    cell.euSales += eu;
-    cell.jpSales += jp;
-    cell.otherSales += other;
-    cell.count += 1;
   }
+  const singleAvg = singleCount > 0 ? Number((singleSum / singleCount).toFixed(2)) : 0;
+  const multiAvg = multiCount > 0 ? Number((multiSum / multiCount).toFixed(2)) : 0;
+  const upliftMultiplier =
+    singleAvg > 0 && multiAvg > 0 ? Number((multiAvg / singleAvg).toFixed(2)) : 1;
 
-  const genres = Array.from(genreTotals.entries())
-    .sort((a, b) => b[1] - a[1])
-    .map(([name]) => name);
+  const platformTop = aggregateTopPlatforms(records, 35).items;
+  const topConsole = platformTop[0] || null;
+  const minSamplePlat = Math.min(15, Math.max(2, Math.floor(records.length * 0.005)));
+  const platPool = platformTop.filter((p) => p.count >= minSamplePlat);
+  const efficientConsole =
+    [...(platPool.length > 0 ? platPool : platformTop)].sort(
+      (a, b) => b.avgSales - a.avgSales
+    )[0] || null;
 
-  const decades = DECADE_SEQUENCE.filter((d) => decadeSet.has(d));
-  for (const d of Array.from(decadeSet).sort()) {
-    if (!decades.includes(d)) decades.push(d);
-  }
+  const pubs = aggregateTopPublishers(records, 25);
+  const topEfficiencyPublisher =
+    [...pubs].sort((a, b) => b.avgSales - a.avgSales)[0] || null;
+  const topVolumePublisher = [...pubs].sort((a, b) => b.count - a.count)[0] || null;
 
-  let maxCellSales = 0;
-  const cells = [];
-
-  genres.forEach((genre, xIdx) => {
-    decades.forEach((decade, zIdx) => {
-      const raw = cellMap.get(`${genre}::${decade}`);
-      if (!raw) return;
-      const gRounded = Number(raw.globalSales.toFixed(2));
-      if (gRounded > maxCellSales) maxCellSales = gRounded;
-
-      const regionPairs = [
-        ["NA", raw.naSales],
-        ["EU", raw.euSales],
-        ["JP", raw.jpSales],
-        ["Other", raw.otherSales],
-      ];
-      regionPairs.sort((a, b) => b[1] - a[1]);
-
-      cells.push({
-        genre,
-        decade,
-        xIdx,
-        zIdx,
-        globalSales: gRounded,
-        naSales: Number(raw.naSales.toFixed(2)),
-        euSales: Number(raw.euSales.toFixed(2)),
-        jpSales: Number(raw.jpSales.toFixed(2)),
-        otherSales: Number(raw.otherSales.toFixed(2)),
-        count: raw.count,
-        dominantRegion: regionPairs[0][0],
-      });
-    });
-  });
+  const pareto = aggregateParetoTiers(records);
+  const longTail = pareto.tiers[pareto.tiers.length - 1] || { countShare: 0, salesShare: 0 };
+  const megaPlusHitsCount = pareto.tiers
+    .filter((t) => t.key === "mega" || t.key === "hits")
+    .reduce((sum, t) => sum + t.count, 0);
 
   return {
-    genres,
-    decades,
-    cells,
-    maxCellSales,
-    totalGlobal: Number(totalGlobal.toFixed(2)),
+    totalRecords: records.length,
+    highYieldGenre,
+    saturatedGenre,
+    topJpGenre,
+    topEuGenre,
+    multiPlatform: {
+      singleCount,
+      singleAvg,
+      multiCount,
+      multiAvg,
+      upliftMultiplier,
+    },
+    topConsole,
+    efficientConsole,
+    topEfficiencyPublisher,
+    topVolumePublisher,
+    pareto: {
+      top10PctShare: pareto.top10PctShare,
+      longTailCountShare: longTail.countShare,
+      longTailSalesShare: longTail.salesShare,
+      hitRatePct: Number(((megaPlusHitsCount / records.length) * 100).toFixed(1)),
+    },
   };
 }
 
-const REGION_GLOBE_COORDS = [
-  { key: "NA", field: "NA_Sales", labelId: "Amerika Utara", labelEn: "North America", lat: 39.8, lon: -98.5 },
-  { key: "EU", field: "EU_Sales", labelId: "Eropa", labelEn: "Europe", lat: 50.1, lon: 10.4 },
-  { key: "JP", field: "JP_Sales", labelId: "Jepang", labelEn: "Japan", lat: 36.2, lon: 138.2 },
-  { key: "Other", field: "Other_Sales", labelId: "Wilayah Lainnya", labelEn: "Other Regions", lat: -25.3, lon: 133.8 },
-];
-
-export function aggregateRegionalGlobeNodes(records) {
-  if (!records || records.length === 0) {
-    return {
-      nodes: REGION_GLOBE_COORDS.map((meta) => ({
-        ...meta,
-        sales: 0,
-        share: 0,
-        dominantCount: 0,
-        topGenre: "-",
-      })),
-      maxRegionSales: 0,
-      totalRegionSales: 0,
-    };
-  }
-
-  const acc = REGION_GLOBE_COORDS.map((meta) => ({
-    ...meta,
-    sales: 0,
-    dominantCount: 0,
-    genreTotals: new Map(),
-  }));
-
-  for (let i = 0; i < records.length; i += 1) {
-    const r = records[i];
-    const genre = r.Genre || "Unknown";
-    for (let j = 0; j < acc.length; j += 1) {
-      const bucket = acc[j];
-      const val = Number(r[bucket.field]) || 0;
-      bucket.sales += val;
-      if (r.Dominant_Region === bucket.key) {
-        bucket.dominantCount += 1;
-      }
-      bucket.genreTotals.set(genre, (bucket.genreTotals.get(genre) || 0) + val);
-    }
-  }
-
-  const totalRegionSales = acc.reduce((sum, n) => sum + n.sales, 0);
-  let maxRegionSales = 0;
-
-  const nodes = acc.map((bucket) => {
-    const sales = Number(bucket.sales.toFixed(2));
-    if (sales > maxRegionSales) maxRegionSales = sales;
-    let topGenre = "-";
-    let topVal = -1;
-    for (const [gName, gVal] of bucket.genreTotals.entries()) {
-      if (gVal > topVal) {
-        topVal = gVal;
-        topGenre = gName;
-      }
-    }
-    return {
-      key: bucket.key,
-      labelId: bucket.labelId,
-      labelEn: bucket.labelEn,
-      lat: bucket.lat,
-      lon: bucket.lon,
-      sales,
-      share: totalRegionSales > 0 ? Number(((sales / totalRegionSales) * 100).toFixed(1)) : 0,
-      dominantCount: bucket.dominantCount,
-      topGenre,
-    };
+export function evaluateNicheOpportunity(records, { genre = "ALL", family = "ALL", region = "ALL" }) {
+  const matched = records.filter((row) => {
+    if (genre !== "ALL" && row.Genre !== genre) return false;
+    if (family !== "ALL" && row.Platform_Family !== family) return false;
+    return true;
   });
 
+  if (matched.length === 0) {
+    return {
+      count: 0,
+      uniqueTitles: 0,
+      totalGlobal: 0,
+      meanGlobal: 0,
+      medianGlobal: 0,
+      hitCount: 0,
+      hitRatePct: 0,
+      regionSharePct: 0,
+      topTitles: [],
+      verdictKey: "empty",
+    };
+  }
+
+  let totalGlobal = 0;
+  let regionTotal = 0;
+  let hitCount = 0;
+  const salesArr = new Array(matched.length);
+  const regField = REGION_FIELD_BY_KEY[region];
+
+  for (let i = 0; i < matched.length; i += 1) {
+    const r = matched[i];
+    const g = Number(r.Global_Sales) || 0;
+    totalGlobal += g;
+    salesArr[i] = g;
+    if (g >= 1) hitCount += 1;
+    if (regField) {
+      regionTotal += Number(r[regField]) || 0;
+    }
+  }
+
+  const meanGlobal = Number((totalGlobal / matched.length).toFixed(2));
+  const medianGlobal = Number(computeMedian(salesArr).toFixed(2));
+  const hitRatePct = Number(((hitCount / matched.length) * 100).toFixed(1));
+  const regionSharePct =
+    regField && totalGlobal > 0 ? Number(((regionTotal / totalGlobal) * 100).toFixed(1)) : 100;
+
+  const rollups = aggregateAllTitleRollups(matched);
+  let verdictKey = "niche";
+  if (meanGlobal >= 0.7 || hitRatePct >= 18) verdictKey = "strong";
+  else if (meanGlobal >= 0.35 || hitRatePct >= 9) verdictKey = "moderate";
+
   return {
-    nodes,
-    maxRegionSales,
-    totalRegionSales: Number(totalRegionSales.toFixed(2)),
+    count: matched.length,
+    uniqueTitles: rollups.length,
+    totalGlobal: Number(totalGlobal.toFixed(2)),
+    meanGlobal,
+    medianGlobal,
+    hitCount,
+    hitRatePct,
+    regionSharePct,
+    topTitles: rollups.slice(0, 3),
+    verdictKey,
   };
 }

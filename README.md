@@ -13,16 +13,16 @@ Dashboard analitik interaktif berbasis React, Vite, Tailwind CSS, dan Recharts u
    - Mengelola filter global multi-dimensi (`Year`, `Decade`, multi-select `Genre`, `Platform`, `Platform_Family`, `Publisher`, `Dominant_Region`, `SalesTier`, serta `Search`), preferensi tema (`dark`/`light`), bahasa UI (`id`/`en`), dan mode navigasi tampilan (`all`/`overview`/`segments`/`compare`/`table`).
    - Memisahkan subset data untuk tiap grafik cross-filter agar klik pada salah satu elemen menyoroti pilihan tanpa menghapus opsi perbandingan lain di grafik yang sama.
 3. **Utilitas Agregasi, Tema, & Ekspor (`src/utils/`)**
-   - `src/utils/formatters.js`: menghitung KPI, agregasi per tahun/genre/ekosistem/konsol/publisher, komparasi dua entitas (`computeComparisonData`), partisi Pareto (`SALES_TIERS`), inspeksi dataset otomatis, serta ekspor CSV ber-BOM UTF-8.
+   - `src/utils/formatters.js`: menghitung KPI, agregasi per tahun/genre/ekosistem/konsol/publisher, komparasi dua entitas (`computeComparisonData`), mesin strategi bisnis & simulator validasi ceruk (`computeBusinessIdeas`, `evaluateNicheOpportunity`), partisi Pareto (`SALES_TIERS`), inspeksi dataset otomatis, serta ekspor CSV ber-BOM UTF-8.
    - `src/utils/exportChart.js`: mengekspor grafik SVG Recharts menjadi berkas PNG 2x siap presentasi (`exportChartAsPng`) lengkap dengan resolusi variabel tema aktif.
    - `src/utils/i18n.js`: kamus label antarmuka dwibahasa (`id` / `en`).
 4. **Komponen Antarmuka Modular (`src/components/`)**
-   - `layout/Header.jsx`, `layout/SettingsDrawer.jsx`, `layout/FilterBar.jsx`, & `layout/MultiSelectFilter.jsx`: header ringkas satu baris berisi judul, tab navigasi tampilan (`Dashboard Grafik`, `Komparasi A vs B`, `Tabel Data`), pemicu `Metodologi`, dan pemicu drawer `Setting` geser kanan-ke-kiri (`ID/EN`, tema Gelap/Terang, salin tautan, cetak PDF); dilengkapi filter global satu baris dengan popover `Filter Lain` dan multi-select berserta kotak cari.
+   - `layout/Header.jsx`, `layout/SettingsDrawer.jsx`, `layout/FilterBar.jsx`, & `layout/MultiSelectFilter.jsx`: header ringkas satu baris berisi judul, tab navigasi tampilan (`Dashboard Grafik`, `Komparasi`, `Tabel Data`, `Ide Bisnis`), pemicu `Metodologi`, dan pemicu drawer `Setting` geser kanan-ke-kiri (`ID/EN`, tema Gelap/Terang, salin tautan, cetak PDF); dilengkapi filter global satu baris dengan popover `Filter Lain` dan multi-select berserta kotak cari.
    - `kpi/KpiSection.jsx`: strip ringkasan 4 KPI eksekutif ringkas satu baris (`Total Penjualan Global`, `Total Rilis`, `Rata-rata / Median`, dan `Genre Pemimpin`) lengkap dengan delta periode serta bar proporsi regional.
    - `charts/`: `SalesTrendChart.jsx`, `PlatformShareChart.jsx`, `GenreSalesChart.jsx`, `PublisherPerformanceChart.jsx`, `PlatformTopChart.jsx`, dan `TopHitsParetoCard.jsx` disusun pada tata letak **Bento Grid 3x2** dalam satu halaman layar awal tanpa harus scroll ke bawah; tiap kartu dilengkapi tombol ekspor PNG dan ikon tanda seru untuk menampilkan ringkasan temuan dinamis dalam popover.
    - `compare/ComparisonPanel.jsx`: studio komparasi berdampingan **A vs B** lintas dimensi (`Platform_Family`, `Platform`, `Genre`, `Publisher`, `Decade`) dengan KPI selisih, grafik batang regional, dan lintasan tren tahunan.
-   - `three/Explore3DPanel.jsx` & `three/sceneBuilders.js`: tab **Eksplorasi 3D** berbasis WebGL (`three` + `OrbitControls`, lazy-loaded) berisi dua visualisasi interaktif yang tersinkron ke filter global dan tema Gelap/Terang: **Matriks 3D `Genre x Dekade`** dan **Globe Regional 3D (`NA / EU / JP / Other`)**.
    - `table/DataTable.jsx`: tabel interaktif dengan mode `Per Rilis` vs `Per Judul (Rollup)`, sorting kolom, lompat halaman, dan Export Filtered CSV.
+   - `ideas/BusinessIdeasPanel.jsx`: tab **Ide Bisnis** berisi simulator validasi konsep game baru (kombinasi genre, ekosistem, dan fokus wilayah lengkap dengan tolok ukur historis & hit rate) serta 6 kartu strategi bisnis berbasis data dengan aksi terapkan filter langsung ke dashboard.
    - `modals/MethodologyModal.jsx` & `modals/GameDetailModal.jsx`: modal metodologi serta rincian multi-platform yang dapat ditutup dengan tombol tutup, klik backdrop, maupun tombol `Escape`.
 
 ## Cara Menjalankan Aplikasi
@@ -50,7 +50,7 @@ python scripts/prepare_dataset.py
 
 ## Fitur Interaktif
 
-- **Navigasi Seksi & Tampilan Fokus**: tab `Semua Seksi`, `01-02 Ringkasan & Tren`, `03-04 Segmen & Konsol`, `Komparasi A vs B`, dan `05 Tabel Data`, dilengkapi tautan lompat seksi dan tombol `Ke Atas`.
+- **Navigasi Seksi & Tampilan Fokus**: tab `Dashboard Grafik`, `Komparasi`, `Tabel Data`, dan `Ide Bisnis` di header satu baris untuk berpindah cepat antara dasbor visual, studio komparasi, tabel eksplorasi, dan rekomendasi strategi bisnis.
 - **Panel Setting Geser (`SettingsDrawer`) & Mode Cetak Kontras Tinggi**: pengalih bahasa `ID / EN`, tema Gelap/Terang, salin tautan filter URL (`Salin Tautan`), serta cetak PDF (`Cetak / PDF` dengan `@media print` kertas terang) dikelompokkan di drawer `Setting` yang bergeser dari sisi kanan layar.
 - **Filter Grid Multi-Select & Rentang Tahun**: Dekade (`1980s-2010s`), Rentang Tahun (`Dari Tahun - Sampai Tahun`), Multi-Select Genre, Multi-Select Platform (`31 platform` dengan kotak cari), Multi-Select Ekosistem (`6 keluarga konsol`), Multi-Select Publisher (`Top 30` dengan kotak cari), Wilayah Dominan (`NA`, `EU`, `JP`, `Other`), Tier Pareto, serta kotak pencarian ber-debounce (`180ms`).
 - **Studio Komparasi Berdampingan (A vs B)**: membandingkan dua entitas pilihan (misalnya `Sony vs Nintendo`, `PS2 vs X360`, atau `2000s vs 2010s`) berdasarkan data penuh maupun data terfilter.

@@ -14,7 +14,7 @@ import { getCopy } from "./utils/i18n";
 
 const DataTable = lazy(() => import("./components/table/DataTable"));
 const ComparisonPanel = lazy(() => import("./components/compare/ComparisonPanel"));
-const Explore3DPanel = lazy(() => import("./components/three/Explore3DPanel"));
+const BusinessIdeasPanel = lazy(() => import("./components/ideas/BusinessIdeasPanel"));
 const MethodologyModal = lazy(() => import("./components/modals/MethodologyModal"));
 const GameDetailModal = lazy(() => import("./components/modals/GameDetailModal"));
 
@@ -42,8 +42,8 @@ function DashboardContent() {
     activeView === "overview" ||
     activeView === "segments";
   const showCompare = activeView === "compare";
-  const showExplore3d = activeView === "explore3d";
   const showTable = activeView === "table" || activeView === "all";
+  const showIdeas = activeView === "ideas";
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors duration-200">
@@ -104,7 +104,19 @@ function DashboardContent() {
           </Suspense>
         )}
 
-        {!loading && !error && rawData.length > 0 && filteredData.length === 0 && !showCompare && (
+        {!loading && !error && rawData.length > 0 && showIdeas && (
+          <Suspense
+            fallback={
+              <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-6 text-sm text-[var(--text-muted)]">
+                {isEn ? "Preparing business idea insights..." : "Menyiapkan analisis ide bisnis..."}
+              </div>
+            }
+          >
+            <BusinessIdeasPanel />
+          </Suspense>
+        )}
+
+        {!loading && !error && rawData.length > 0 && filteredData.length === 0 && !showCompare && !showIdeas && (
           <div
             role="status"
             className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-8 text-center space-y-3"
@@ -134,21 +146,9 @@ function DashboardContent() {
           </div>
         )}
 
-        {!loading && !error && rawData.length > 0 && filteredData.length > 0 && !showCompare && (
+        {!loading && !error && rawData.length > 0 && filteredData.length > 0 && !showCompare && !showIdeas && (
           <>
-            {showExplore3d && (
-              <Suspense
-                fallback={
-                  <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-8 text-sm text-[var(--text-muted)]">
-                    {isEn ? "Preparing interactive 3D scene..." : "Menyiapkan kanvas eksplorasi 3D..."}
-                  </div>
-                }
-              >
-                <Explore3DPanel />
-              </Suspense>
-            )}
-
-            {showCharts && !showExplore3d && (
+            {showCharts && (
               <>
                 <KpiSection />
 
