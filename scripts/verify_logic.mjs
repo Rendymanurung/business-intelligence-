@@ -6,7 +6,9 @@ import {
   aggregateByGenre,
   aggregateByPlatformFamily,
   aggregateByYear,
+  aggregateGenreDecadeMatrix,
   aggregateParetoTiers,
+  aggregateRegionalGlobeNodes,
   aggregateTopPlatforms,
   aggregateTopPublishers,
   aggregateTopTitles,
@@ -112,6 +114,19 @@ assert.equal(formatCompactMillions(0.42), "0,42 jt");
 assert.equal(formatCompactMillions(42.5), "42,5 jt");
 assert.equal(formatCompactMillions(1722.87), "1.723 jt");
 
+const matrix3d = aggregateGenreDecadeMatrix(data);
+assert.equal(matrix3d.genres.length, 12);
+assert.equal(matrix3d.decades.length, 4);
+assert.ok(matrix3d.cells.length >= 40);
+assert.ok(matrix3d.maxCellSales > 800);
+
+const globe3d = aggregateRegionalGlobeNodes(data);
+assert.equal(globe3d.nodes.length, 4);
+const naNode = globe3d.nodes.find((n) => n.key === "NA");
+const jpNode = globe3d.nodes.find((n) => n.key === "JP");
+assert.equal(naNode.topGenre, "Action");
+assert.equal(jpNode.topGenre, "Role-Playing");
+
 console.log(
-  `Verified formatters.js on ${data.length} records: 37 years, 12 genres, 6 families, 10 platforms, 15 publishers, 11357 title rollups, Pareto tiers, Comparison A vs B & period deltas.`
+  `Verified formatters.js on ${data.length} records: 37 years, 12 genres, 6 families, 10 platforms, 15 publishers, 11357 title rollups, Pareto tiers, Comparison A vs B, 3D Matrix & Globe.`
 );

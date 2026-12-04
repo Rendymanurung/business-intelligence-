@@ -753,3 +753,181 @@ export function exportRowsToCsv(rows, filename = "vgsales_filtered.csv") {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
+const DECADE_SEQUENCE = ["1980s", "1990s", "2000s", "2010s"];
+
+export function aggregateGenreDecadeMatrix(records) {
+  if (!records || records.length === 0) {
+    return { genres: [], decades: [], cells: [], maxCellSales: 0, totalGlobal: 0 };
+  }
+
+  const genreTotals = new Map();
+  const decadeSet = new Set();
+  const cellMap = new Map();
+  let totalGlobal = 0;
+
+  for (let i = 0; i < records.length; i += 1) {
+    const r = records[i];
+    const genre = r.Genre || "Unknown";
+    const decade = r.Decade || "Unknown";
+    const g = Number(r.Global_Sales) || 0;
+    const na = Number(r.NA_Sales) || 0;
+    const eu = Number(r.EU_Sales) || 0;
+    const jp = Number(r.JP_Sales) || 0;
+    const other = Number(r.Other_Sales) || 0;
+
+    totalGlobal += g;
+    genreTotals.set(genre, (genreTotals.get(genre) || 0) + g);
+    decadeSet.add(decade);
+
+    const key = `${genre}::${decade}`;
+    let cell = cellMap.get(key);
+    if (!cell) {
+      cell = {
+        genre,
+        decade,
+        globalSales: 0,
+        naSales: 0,
+        euSales: 0,
+        jpSales: 0,
+        otherSales: 0,
+        count: 0,
+      };
+      cellMap.set(key, cell);
+    }
+    cell.globalSales += g;
+    cell.naSales += na;
+    cell.euSales += eu;
+    cell.jpSales += jp;
+    cell.otherSales += other;
+    cell.count += 1;
+  }
+
+  const genres = Array.from(genreTotals.entries())
+    .sort((a, b) => b[1] - a[1])
+    .map(([name]) => name);
+
+  const decades = DECADE_SEQUENCE.filter((d) => decadeSet.has(d));
+  for (const d of Array.from(decadeSet).sort()) {
+    if (!decades.includes(d)) decades.push(d);
+  }
+
+  let maxCellSales = 0;
+  const cells = [];
+
+  genres.forEach((genre, xIdx) => {
+    decades.forEach((decade, zIdx) => {
+      const raw = cellMap.get(`${genre}::${decade}`);
+      if (!raw) return;
+      const gRounded = Number(raw.globalSales.toFixed(2));
+      if (gRounded > maxCellSales) maxCellSales = gRounded;
+
+      const regionPairs = [
+        ["NA", raw.naSales],
+        ["EU", raw.euSales],
+        ["JP", raw.jpSales],
+        ["Other", raw.otherSales],
+      ];
+      regionPairs.sort((a, b) => b[1] - a[1]);
+
+      cells.push({
+        genre,
+        decade,
+        xIdx,
+        zIdx,
+        globalSales: gRounded,
+        naSales: Number(raw.naSales.toFixed(2)),
+        euSales: Number(raw.euSales.toFixed(2)),
+        jpSales: Number(raw.jpSales.toFixed(2)),
+        otherSales: Number(raw.otherSales.toFixed(2)),
+        count: raw.count,
+        dominantRegion: regionPairs[0][0],
+      });
+    });
+  });
+
+  return {
+    genres,
+    decades,
+    cells,
+    maxCellSales,
+    totalGlobal: Number(totalGlobal.toFixed(2)),
+  };
+}
+
+const REGION_GLOBE_COORDS = [
+  { key: "NA", field: "NA_Sales", labelId: "Amerika Utara", labelEn: "North America", lat: 39.8, lon: -98.5 },
+  { key: "EU", field: "EU_Sales", labelId: "Eropa", labelEn: "Europe", lat: 50.1, lon: 10.4 },
+  { key: "JP", field: "JP_Sales", labelId: "Jepang", labelEn: "Japan", lat: 36.2, lon: 138.2 },
+  { key: "Other", field: "Other_Sales", labelId: "Wilayah Lainnya", labelEn: "Other Regions", lat: -25.3, lon: 133.8 },
+];
+
+export function aggregateRegionalGlobeNodes(records) {
+  if (!records || records.length === 0) {
+    return {
+      nodes: REGION_GLOBE_COORDS.map((meta) => ({
+        ...meta,
+        sales: 0,
+        share: 0,
+        dominantCount: 0,
+        topGenre: "-",
+      })),
+      maxRegionSales: 0,
+      totalRegionSales: 0,
+    };
+  }
+
+  const acc = REGION_GLOBE_COORDS.map((meta) => ({
+    ...meta,
+    sales: 0,
+    dominantCount: 0,
+    genreTotals: new Map(),
+  }));
+
+  for (let i = 0; i < records.length; i += 1) {
+    const r = records[i];
+    const genre = r.Genre || "Unknown";
+    for (let j = 0; j < acc.length; j += 1) {
+      const bucket = acc[j];
+      const val = Number(r[bucket.field]) || 0;
+      bucket.sales += val;
+      if (r.Dominant_Region === bucket.key) {
+        bucket.dominantCount += 1;
+      }
+      bucket.genreTotals.set(genre, (bucket.genreTotals.get(genre) || 0) + val);
+    }
+  }
+
+  const totalRegionSales = acc.reduce((sum, n) => sum + n.sales, 0);
+  let maxRegionSales = 0;
+
+  const nodes = acc.map((bucket) => {
+    const sales = Number(bucket.sales.toFixed(2));
+    if (sales > maxRegionSales) maxRegionSales = sales;
+    let topGenre = "-";
+    let topVal = -1;
+    for (const [gName, gVal] of bucket.genreTotals.entries()) {
+      if (gVal > topVal) {
+        topVal = gVal;
+        topGenre = gName;
+      }
+    }
+    return {
+      key: bucket.key,
+      labelId: bucket.labelId,
+      labelEn: bucket.labelEn,
+      lat: bucket.lat,
+      lon: bucket.lon,
+      sales,
+      share: totalRegionSales > 0 ? Number(((sales / totalRegionSales) * 100).toFixed(1)) : 0,
+      dominantCount: bucket.dominantCount,
+      topGenre,
+    };
+  });
+
+  return {
+    nodes,
+    maxRegionSales,
+    totalRegionSales: Number(totalRegionSales.toFixed(2)),
+  };
+}

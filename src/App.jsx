@@ -14,6 +14,7 @@ import { getCopy } from "./utils/i18n";
 
 const DataTable = lazy(() => import("./components/table/DataTable"));
 const ComparisonPanel = lazy(() => import("./components/compare/ComparisonPanel"));
+const Explore3DPanel = lazy(() => import("./components/three/Explore3DPanel"));
 const MethodologyModal = lazy(() => import("./components/modals/MethodologyModal"));
 const GameDetailModal = lazy(() => import("./components/modals/GameDetailModal"));
 
@@ -41,6 +42,7 @@ function DashboardContent() {
     activeView === "overview" ||
     activeView === "segments";
   const showCompare = activeView === "compare";
+  const showExplore3d = activeView === "explore3d";
   const showTable = activeView === "table" || activeView === "all";
 
   return (
@@ -134,7 +136,19 @@ function DashboardContent() {
 
         {!loading && !error && rawData.length > 0 && filteredData.length > 0 && !showCompare && (
           <>
-            {showCharts && (
+            {showExplore3d && (
+              <Suspense
+                fallback={
+                  <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-2xl p-8 text-sm text-[var(--text-muted)]">
+                    {isEn ? "Preparing interactive 3D scene..." : "Menyiapkan kanvas eksplorasi 3D..."}
+                  </div>
+                }
+              >
+                <Explore3DPanel />
+              </Suspense>
+            )}
+
+            {showCharts && !showExplore3d && (
               <>
                 <KpiSection />
 

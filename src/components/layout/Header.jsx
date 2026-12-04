@@ -23,6 +23,7 @@ export default function Header({ onOpenMethodology }) {
     { id: "charts", label: copy.navCharts },
     { id: "compare", label: copy.navCompare },
     { id: "table", label: copy.navTable },
+    { id: "explore3d", label: copy.navExplore3d },
   ];
 
   return (
