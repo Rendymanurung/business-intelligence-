@@ -1,5 +1,3 @@
-// Isi field `image` dengan path foto di folder `public/images/` (contoh: "/images/ide-1.jpg")
-// atau unggah langsung melalui tampilan web di tab Ide Bisnis.
 export const DEFAULT_BUSINESS_IDEAS = [
   {
     id: "idea-1",
@@ -24,29 +22,5 @@ export const DEFAULT_BUSINESS_IDEAS = [
       "Lounge penyewaan konsol modern (PS5 & Nintendo Switch) dengan layar besar dan sofa nyaman. Mengandalkan tarif sewa per jam, paket mabar/turnamen komunitas, keanggotaan bulanan, serta penjualan F&B pendamping.",
     descriptionEn:
       "Modern console lounge featuring PS5 and Nintendo Switch stations with large TVs and cozy couch seating. Driven by hourly play rates, group/tournament packages, memberships, and snack/beverage add-ons.",
-  },
-  {
-    id: "idea-3",
-    slotLabelId: "Ide 03",
-    slotLabelEn: "Idea 03",
-    image: "",
-    titleId: "Ide Bisnis 3",
-    titleEn: "Business Idea 3",
-    descriptionId:
-      "Tambahkan foto konsep untuk ide ketiga Anda di atas, lalu tuliskan deskripsi konsep produk, target pasar, serta nilai jual utamanya di sini.",
-    descriptionEn:
-      "Upload a concept photo above for your third idea, then describe the product concept, target audience, and key value proposition here.",
-  },
-  {
-    id: "idea-4",
-    slotLabelId: "Ide 04",
-    slotLabelEn: "Idea 04",
-    image: "",
-    titleId: "Ide Bisnis 4",
-    titleEn: "Business Idea 4",
-    descriptionId:
-      "Tambahkan foto konsep untuk ide keempat Anda di atas, lalu tuliskan deskripsi konsep produk, target pasar, serta nilai jual utamanya di sini.",
-    descriptionEn:
-      "Upload a concept photo above for your fourth idea, then describe the product concept, target audience, and key value proposition here.",
   },
 ];

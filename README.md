@@ -22,7 +22,7 @@ Dashboard analitik interaktif berbasis React, Vite, Tailwind CSS, dan Recharts u
    - `charts/`: `SalesTrendChart.jsx`, `PlatformShareChart.jsx`, `GenreSalesChart.jsx`, `PublisherPerformanceChart.jsx`, `PlatformTopChart.jsx`, dan `TopHitsParetoCard.jsx` disusun pada tata letak **Bento Grid 3x2** dalam satu halaman layar awal tanpa harus scroll ke bawah; tiap kartu dilengkapi tombol ekspor PNG dan ikon tanda seru untuk menampilkan ringkasan temuan dinamis dalam popover.
    - `compare/ComparisonPanel.jsx`: studio komparasi berdampingan **A vs B** lintas dimensi (`Platform_Family`, `Platform`, `Genre`, `Publisher`, `Decade`) dengan KPI selisih, grafik batang regional, dan lintasan tren tahunan.
    - `table/DataTable.jsx`: tabel interaktif dengan mode `Per Rilis` vs `Per Judul (Rollup)`, sorting kolom, lompat halaman, dan Export Filtered CSV.
-   - `ideas/BusinessIdeasPanel.jsx` & `src/data/businessIdeas.js`: tab **Ide Bisnis** berisi 4 kartu galeri ide bisnis yang mendukung unggah/seret foto dan pengeditan judul maupun deskripsi secara langsung (tersimpan di `localStorage`) maupun melalui berkas data `src/data/businessIdeas.js`.
+   - `ideas/BusinessIdeasPanel.jsx` & `src/data/businessIdeas.js`: tab **Ide Bisnis** menampilkan 2 kartu konsep bisnis utama (**Retro Game Store** dan **Console Gaming Lounge**) lengkap dengan foto serta deskripsi dwibahasa.
    - `modals/MethodologyModal.jsx` & `modals/GameDetailModal.jsx`: modal metodologi serta rincian multi-platform yang dapat ditutup dengan tombol tutup, klik backdrop, maupun tombol `Escape`.
 
 ## Cara Menjalankan Aplikasi
