@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { X } from "lucide-react";
+import { AlertTriangle, ExternalLink, X } from "lucide-react";
 import { useFilters } from "../../context/FilterContext";
 import {
   formatInteger,
@@ -39,9 +39,79 @@ export default function MethodologyModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
+  const methodItems = meta
+    ? [
+        {
+          title: isEn ? "Mean Alongside Median" : "Rata-rata Bersanding dengan Median",
+          metric: `${formatMillions(meta.meanSales)} vs ${formatMillions(meta.medianSales)}`,
+          body: isEn
+            ? "Game sales follow a steep right-skewed distribution. A handful of mega-hits lift the mean well above typical releases, so the median keeps expectations grounded."
+            : "Sebaran penjualan game sangat miring ke kanan. Segelintir judul blockbuster menarik rata-rata ke atas, sehingga median menjaga pembacaan tetap realistis.",
+        },
+        {
+          title: isEn ? "Multi-Platform Title Rollup" : "Penggabungan Judul Multi-Platform",
+          metric: `${formatInteger(meta.uniqueTitles)} ${isEn ? "titles" : "judul unik"}`,
+          body: isEn
+            ? "Raw rows split each port onto its own platform entry. Rolling up by game title aggregates cross-console sales so flagship franchises appear with full totals."
+            : "Data mentah memisahkan satu judul per konsol. Mode rollup menyatukan total penjualan lintas konsol agar performa setiap waralaba game terlihat utuh.",
+        },
+        {
+          title: isEn ? "4-Tier Pareto Breakdown" : "Segmentasi Pareto 4 Tier",
+          metric: `${isEn ? "Top 10%" : "10% Teratas"} = ${formatPercent(meta.top10PctShare)}`,
+          body: isEn
+            ? "Separates releases into >5M, 1-5M, 0.25-1M, and <0.25M buckets to expose how revenue concentrates in a narrow blockbuster tier versus the long tail."
+            : "Membagi rilis ke kelas > 5 jt, 1 - 5 jt, 0,25 - 1 jt, dan < 0,25 jt untuk memperlihatkan kontras antara segelintir hits besar dan mayoritas judul berekor panjang.",
+        },
+        {
+          title: isEn ? "Publisher Volume vs Efficiency" : "Volume vs Efisiensi Publisher (Top 15)",
+          metric: isEn ? "Excludes Unknown" : "Tanpa Label Unknown",
+          body: isEn
+            ? "Plots release count (X) against average sales per title (Y) for the top 15 publishers, contrasting catalog-heavy strategies with focused hit-making studios."
+            : "Membandingkan jumlah rilis (sumbu X) dengan rata-rata unit per judul (sumbu Y) untuk 15 publisher teratas guna membedakan strategi kuantitas vs kualitas IP.",
+        },
+      ]
+    : [];
+
+  const caveatItems = meta
+    ? [
+        {
+          title: isEn ? "Incomplete 2016 Coverage" : "Tahun 2016 Belum Tercatat Penuh",
+          detail: isEn
+            ? "Releases fall to 344 titles in 2016 (from 614 in 2015) because data collection ended mid-year rather than reflecting a real market crash."
+            : "Jumlah rilis 2016 turun menjadi 344 judul (dibanding 614 judul pada 2015) karena pemotongan waktu pencatatan, bukan keruntuhan industri game.",
+        },
+        {
+          title: isEn ? "Physical Retail Bias" : "Fokus pada Penjualan Fisik",
+          detail: isEn
+            ? "VGChartz historical records estimate boxed retail copies, leaving digital-only PC catalogs and late-cycle console downloads under-counted after 2012."
+            : "Arsip VGChartz mencatat estimasi kopi ritel fisik sehingga game digital murni (khususnya PC dan rilis setelah 2012) tercatat lebih rendah.",
+        },
+        {
+          title: isEn ? "Blockbuster Outliers" : "Ketimpangan Judul Mega-Hits",
+          detail: isEn
+            ? `Single outliers reach ${formatNumber(meta.maxSale, 2)}M units (Wii Sports). Always pair mean comparisons with median and Pareto tiers.`
+            : `Rekor tertinggi menyentuh ${formatNumber(meta.maxSale, 2)} jt unit (Wii Sports). Gunakan median bersama rata-rata saat membandingkan segmen.`,
+        },
+        {
+          title: isEn ? "Rounding & Unknown Rows" : "Pembulatan & Baris Unknown",
+          detail: isEn
+            ? `Regional sums (${formatMillions(meta.regionSum)}) trail Global_Sales (${formatMillions(
+                meta.totalGlobal
+              )}) slightly (up to ${formatNumber(meta.maxRoundingDiff, 2)}M/row). ${formatInteger(
+                meta.unknownPublisherCount
+              )} Unknown publisher rows are filtered out of publisher rankings.`
+            : `Gabungan 4 wilayah (${formatMillions(meta.regionSum)}) berselisih tipis dari Global_Sales (${formatMillions(
+                meta.totalGlobal
+              )}, maks ${formatNumber(meta.maxRoundingDiff, 2)} jt/baris), dan ${formatInteger(
+                meta.unknownPublisherCount
+              )} baris Unknown disaring dari grafik publisher.`,
+        },
+      ]
+    : [];
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1A0F0A]/75 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1A0F0A]/80"
       role="presentation"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -59,14 +129,12 @@ export default function MethodologyModal({ isOpen, onClose }) {
               id="methodology-modal-title"
               className="font-fell text-lg font-bold text-[var(--text-primary)]"
             >
-              {isEn
-                ? "Methodology, Validation & Data Limitations"
-                : "Metodologi, Validasi & Keterbatasan Data"}
+              {isEn ? "Methodology & Data Notes" : "Metodologi & Catatan Data"}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--text-muted)]">
               {isEn
-                ? "Automated audit summary derived directly from the active dataset"
-                : "Ringkasan hasil inspeksi otomatis langsung dari dataset aktif"}
+                ? "Dataset provenance, metric logic, and analytical caveats"
+                : "Sumber data, definisi metrik, dan batasan pembacaan grafik"}
             </p>
           </div>
           <button
@@ -74,223 +142,154 @@ export default function MethodologyModal({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label={isEn ? "Close methodology modal" : "Tutup modal metodologi"}
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-[var(--border-control)] text-[var(--text-primary)] hover:border-[var(--accent-gold)] hover:bg-[var(--bg-inset)]"
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-[var(--border-control)] bg-[var(--bg-inset)] text-[var(--text-primary)] hover:border-[var(--accent-gold)]"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto space-y-6 text-sm text-[var(--text-primary)] leading-[1.7]">
+        <div className="p-6 overflow-y-auto space-y-6 text-sm text-[var(--text-primary)] leading-relaxed">
           {meta ? (
             <>
-              <section>
-                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-3">
-                  {isEn ? "1. Dataset Inspection Summary" : "1. Ringkasan Inspeksi Dataset"}
-                </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div className="md:col-span-7 space-y-2.5">
+                  <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)]">
+                    {isEn ? "1. Source & Data Preparation" : "1. Sumber & Pembersihan Data"}
+                  </h3>
+                  <p className="text-sm text-[var(--text-primary)]">
+                    {isEn
+                      ? `Compiled from historical global game release records (${meta.minYear} to ${meta.maxYear}). From the raw Rank span of ${formatInteger(
+                          meta.maxRank
+                        )}, ${formatInteger(
+                          meta.removedFromRankSpan
+                        )} rows with missing years or post-2016 anomalies were pruned, leaving ${formatInteger(
+                          meta.rowCount
+                        )} complete records with zero blank cells.`
+                      : `Bersumber dari arsip rilis video game global (${meta.minYear} sampai ${meta.maxYear}). Dari rentang Rank asli hingga ${formatInteger(
+                          meta.maxRank
+                        )}, sebanyak ${formatInteger(
+                          meta.removedFromRankSpan
+                        )} baris bertahun kosong atau anomali pasca-2016 telah dibersihkan hingga tersisa ${formatInteger(
+                          meta.rowCount
+                        )} data bersih tanpa sel kosong.`}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--text-muted)]">
+                    <span>
+                      {isEn
+                        ? `${meta.columnCount} columns (enriched with Platform_Family, Decade, Dominant_Region)`
+                        : `${meta.columnCount} kolom (diperkaya Platform_Family, Decade, Dominant_Region)`}
+                    </span>
+                    <a
+                      href="https://www.kaggle.com/code/snanilim/video-games-sales-analysis-and-visualization"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-fira text-[var(--accent-gold-text)] underline underline-offset-2 hover:text-[var(--text-primary)]"
+                    >
+                      <span>{isEn ? "Kaggle Source" : "Sumber Kaggle"}</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="md:col-span-5 grid grid-cols-2 gap-2.5">
                   <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3">
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {isEn ? "Total Release Rows" : "Total Baris Rilis"}
+                    <p className="text-[11px] text-[var(--text-muted)]">
+                      {isEn ? "Active Releases" : "Rilis Aktif"}
                     </p>
-                    <p className="mt-1 font-fira text-base font-semibold text-[var(--text-primary)] tabular-nums">
+                    <p className="mt-0.5 font-fira text-base font-semibold text-[var(--text-primary)] tabular-nums">
                       {formatInteger(meta.rowCount)}
                     </p>
-                  </div>
-                  <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3">
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {isEn ? "Unique Titles / Cols" : "Judul Unik / Kolom"}
-                    </p>
-                    <p className="mt-1 font-fira text-base font-semibold text-[var(--text-primary)] tabular-nums">
-                      {formatInteger(meta.uniqueTitles)} / {meta.columnCount}
+                    <p className="text-[11px] font-fira text-[var(--text-muted)]">
+                      {formatInteger(meta.uniquePlatforms)} platform · {meta.uniqueGenres} genre
                     </p>
                   </div>
+
                   <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3">
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {isEn ? "Year Span" : "Rentang Tahun"}
+                    <p className="text-[11px] text-[var(--text-muted)]">
+                      {isEn ? "Global Volume" : "Total Global"}
                     </p>
-                    <p className="mt-1 font-fira text-base font-semibold text-[var(--text-primary)] tabular-nums">
-                      {meta.minYear} - {meta.maxYear}
+                    <p className="mt-0.5 font-fira text-base font-semibold text-[var(--accent-gold-text)] tabular-nums">
+                      {formatMillions(meta.totalGlobal)}
+                    </p>
+                    <p className="text-[11px] font-fira text-[var(--text-muted)]">
+                      {formatInteger(meta.uniquePublishers)} publisher
                     </p>
                   </div>
+
                   <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3">
-                    <p className="text-xs text-[var(--text-muted)]">Missing Values</p>
-                    <p className="mt-1 font-fira text-base font-semibold text-[var(--accent-green-text)] tabular-nums">
-                      {formatInteger(meta.missingCount)} {isEn ? "cells" : "sel"}
+                    <p className="text-[11px] text-[var(--text-muted)]">
+                      {isEn ? "Time Horizon" : "Rentang Tahun"}
+                    </p>
+                    <p className="mt-0.5 font-fira text-base font-semibold text-[var(--text-primary)] tabular-nums">
+                      {meta.minYear}-{meta.maxYear}
+                    </p>
+                    <p className="text-[11px] font-fira text-[var(--text-muted)]">
+                      {meta.yearSpanCount} {isEn ? "years" : "tahun"}
+                    </p>
+                  </div>
+
+                  <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl p-3">
+                    <p className="text-[11px] text-[var(--text-muted)]">
+                      {isEn ? "Missing Cells" : "Sel Kosong"}
+                    </p>
+                    <p className="mt-0.5 font-fira text-base font-semibold text-[var(--accent-green-text)] tabular-nums">
+                      {formatInteger(meta.missingCount)}
+                    </p>
+                    <p className="text-[11px] font-fira text-[var(--text-muted)]">
+                      {isEn ? "verified numeric" : "numerik valid"}
                     </p>
                   </div>
                 </div>
-                <p className="mt-3 text-xs text-[var(--text-muted)]">
-                  {isEn ? `Dataset columns (${meta.columnCount}): ` : `Kolom dataset (${meta.columnCount}): `}
-                  <span className="font-fira text-[var(--text-primary)]">{meta.columns.join(", ")}</span>.{" "}
-                  {isEn ? "Cumulative global sales reach " : "Total akumulasi penjualan global tercatat sebesar "}
-                  <span className="font-fira font-semibold text-[var(--accent-gold-text)]">
-                    {formatMillions(meta.totalGlobal)} {isEn ? "units" : "unit"}
-                  </span>{" "}
-                  {isEn
-                    ? `across ${meta.uniquePlatforms} platforms, ${meta.uniqueGenres} genres, and ${formatInteger(
-                        meta.uniquePublishers
-                      )} publisher entities.`
-                    : `melintasi ${meta.uniquePlatforms} platform, ${meta.uniqueGenres} genre, dan ${formatInteger(
-                        meta.uniquePublishers
-                      )} entitas publisher.`}
-                </p>
               </section>
 
-              <section>
-                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-2">
-                  {isEn ? "2. KPI Formulas & Aggregation Rules" : "2. Definisi Rumus KPI & Agregasi"}
+              <section className="space-y-3">
+                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)]">
+                  {isEn ? "2. Analysis & Chart Rationale" : "2. Dasar Pemilihan Metode & Visualisasi"}
                 </h3>
-                <ul className="space-y-2 list-disc pl-5 text-[var(--text-primary)]">
-                  <li>
-                    <span className="font-semibold text-[var(--accent-gold-text)]">
-                      {isEn ? "Total Global Sales:" : "Total Penjualan Global:"}
-                    </span>{" "}
-                    {isEn ? "Sum of " : "Penjumlahan "}
-                    <code className="font-fira text-xs text-[var(--accent-purple-text)]">Global_Sales</code>{" "}
-                    {isEn
-                      ? `(in million units) across active filtered rows, benchmarked against the baseline of ${formatMillions(
-                          meta.totalGlobal
-                        )} units.`
-                      : `(dalam juta unit) pada baris yang lolos filter aktif, dibandingkan terhadap total baseline ${formatMillions(
-                          meta.totalGlobal
-                        )} unit.`}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-[var(--accent-gold-text)]">
-                      {isEn ? "Mean vs Median Sales:" : "Rata-rata vs Median Penjualan:"}
-                    </span>{" "}
-                    <code className="font-fira text-xs text-[var(--accent-purple-text)]">
-                      SUM(Global_Sales) / COUNT(rows)
-                    </code>{" "}
-                    ({formatMillions(meta.meanSales)}){" "}
-                    {isEn
-                      ? `paired with the median (${formatMillions(
-                          meta.medianSales
-                        )}) so readers can gauge blockbuster-driven skew.`
-                      : `disandingkan dengan nilai tengah atau median (${formatMillions(
-                          meta.medianSales
-                        )}) agar pembaca melihat seberapa besar rata-rata tertarik oleh judul hits.`}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-[var(--accent-gold-text)]">
-                      {isEn ? "Ecosystem & Genre Shares:" : "Pangsa Ekosistem & Genre:"}
-                    </span>{" "}
-                    {isEn
-                      ? "Category sales divided by active context sales ("
-                      : "Proporsi penjualan kategori terhadap total penjualan pada konteks filter terkait ("}
-                    <code className="font-fira text-xs text-[var(--accent-purple-text)]">
-                      SUM_category / SUM_total * 100%
-                    </code>
-                    ).
-                  </li>
-                  <li>
-                    <span className="font-semibold text-[var(--accent-gold-text)]">
-                      {isEn
-                        ? "Publisher Efficiency (Top 15 Scatter):"
-                        : "Efisiensi Publisher (Scatter Top 15):"}
-                    </span>{" "}
-                    {isEn ? "Plots " : "Memetakan "}
-                    <code className="font-fira text-xs text-[var(--accent-purple-text)]">
-                      {isEn ? "Release Count" : "Jumlah Rilis"}
-                    </code>{" "}
-                    {isEn ? "(X) against " : "(sumbu X) terhadap "}
-                    <code className="font-fira text-xs text-[var(--accent-purple-text)]">
-                      {isEn ? "Mean Sales / Title" : "Rata-rata Penjualan per Judul"}
-                    </code>{" "}
-                    {isEn ? "(Y) for top 15 publishers excluding " : "(sumbu Y) untuk top 15 publisher, mengecualikan "}
-                    <code className="font-fira text-xs text-[var(--accent-purple-text)]">Unknown</code>.
-                  </li>
-                </ul>
+                <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl divide-y divide-[var(--border-divider)]">
+                  {methodItems.map((item) => (
+                    <div key={item.title} className="p-3.5 sm:px-4 space-y-1">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="font-fell text-sm font-semibold text-[var(--text-primary)]">
+                          {item.title}
+                        </h4>
+                        <span className="font-fira text-xs text-[var(--accent-gold-text)] tabular-nums">
+                          {item.metric}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
+                        {item.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </section>
 
-              <section>
-                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-2">
-                  {isEn ? "3. Cleaning & Validation Notes" : "3. Catatan Validasi & Cleaning Otomatis"}
-                </h3>
-                <ul className="space-y-2 list-disc pl-5 text-[var(--text-primary)]">
-                  <li>
-                    {isEn
-                      ? `Comparing Rank span (1 to ${formatInteger(meta.maxRank)}) against active rows (${formatInteger(
-                          meta.rowCount
-                        )}) confirms ~${formatInteger(
-                          meta.removedFromRankSpan
-                        )} problematic source rows (missing years or post-2016 anomalies) were pruned prior to visualization.`
-                      : `Berdasarkan rentang kolom Rank (1 sampai ${formatInteger(
-                          meta.maxRank
-                        )}) dibanding jumlah baris aktif (${formatInteger(
-                          meta.rowCount
-                        )}), sekitar ${formatInteger(
-                          meta.removedFromRankSpan
-                        )} baris bermasalah pada data sumber asli (tahun kosong atau anomali pasca-2016) sudah dibersihkan.`}
-                  </li>
-                  <li>
-                    {isEn
-                      ? "Schema validation verified strict numeric types, zero missing cells, and three analytical enrichment fields (Platform_Family, Decade, Dominant_Region)."
-                      : "Validasi skema mengonfirmasi tipe numerik murni, nol sel kosong (missing values = 0), serta 3 kolom pengayaan analitik (Platform_Family, Decade, Dominant_Region)."}
-                  </li>
-                </ul>
-              </section>
-
-              <section>
-                <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)] mb-2">
-                  {isEn
-                    ? "4. Limitations & Uncertainty"
-                    : "4. Keterbatasan Data & Ketidakpastian (Limitations & Uncertainty)"}
-                </h3>
-                <ul className="space-y-2 list-disc pl-5 text-[var(--text-primary)]">
-                  <li>
-                    <span className="font-semibold text-[var(--accent-red-text)]">
-                      {isEn ? "Final Year Truncation (2016):" : "Pemotongan Tahun Terakhir (2016):"}
-                    </span>{" "}
-                    {isEn
-                      ? "2016 releases drop to 344 titles (vs 614 in 2015), reflecting incomplete calendar year coverage rather than market collapse."
-                      : "Jumlah rilis pada 2016 turun menjadi hanya 344 judul (dibanding 614 judul pada 2015), mencerminkan pencatatan tahun yang belum penuh."}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-[var(--accent-red-text)]">
-                      {isEn ? "Physical Retail vs Digital Bias:" : "Bias Penjualan Ritel Fisik vs Digital:"}
-                    </span>{" "}
-                    {isEn
-                      ? "Historical VGChartz data tracks boxed physical copies; digital-first PC and late-gen sales after 2012 are under-represented."
-                      : "Dataset historis VGChartz berfokus pada estimasi salinan fisik sehingga distribusi digital murni tercatat lebih rendah."}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-[var(--accent-red-text)]">
-                      {isEn ? "Heavy Power-Law Skew:" : "Distribusi Sangat Miring (Power-Law Skew):"}
-                    </span>{" "}
-                    {isEn ? "The top 10% of releases capture " : "Sebanyak 10% judul teratas menyumbang "}
-                    <span className="font-fira font-semibold text-[var(--accent-gold-text)]">
-                      {formatPercent(meta.top10PctShare)}
-                    </span>{" "}
-                    {isEn
-                      ? `of global sales (peak ${formatNumber(meta.maxSale, 2)}M units on Wii Sports). Pair median with mean when benchmarking.`
-                      : `dari total penjualan global (maksimum ${formatNumber(
-                          meta.maxSale,
-                          2
-                        )} jt unit pada Wii Sports). Gunakan median bersama rata-rata.`}
-                  </li>
-                  <li>
-                    <span className="font-semibold text-[var(--accent-red-text)]">
-                      {isEn ? "Rounding & Unknown Publishers:" : "Selisih Pembulatan & Publisher Unknown:"}
-                    </span>{" "}
-                    {isEn
-                      ? `Regional sums (${formatMillions(meta.regionSum)}) differ slightly from Global_Sales (${formatMillions(
-                          meta.totalGlobal
-                        )}, max diff ${formatNumber(meta.maxRoundingDiff, 2)}M/row). ${formatInteger(
-                          meta.unknownPublisherCount
-                        )} Unknown publisher rows are excluded from Top 15 Publisher scatter.`
-                      : `Total empat wilayah (${formatMillions(
-                          meta.regionSum
-                        )} jt) berbeda tipis dengan Global_Sales (${formatMillions(
-                          meta.totalGlobal
-                        )} jt, selisih maksimal ${formatNumber(
-                          meta.maxRoundingDiff,
-                          2
-                        )} jt). Selain itu, ${formatInteger(
-                          meta.unknownPublisherCount
-                        )} baris berlabel Unknown disaring keluar dari scatter Top 15.`}
-                  </li>
-                </ul>
+              <section className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <AlertTriangle
+                    className="w-4 h-4 text-[var(--accent-red-text)] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h3 className="font-fell text-base font-semibold text-[var(--accent-gold-text)]">
+                    {isEn ? "3. Reading Caveats & Data Limits" : "3. Batasan Data yang Perlu Diperhatikan"}
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {caveatItems.map((item) => (
+                    <div
+                      key={item.title}
+                      className="bg-[var(--bg-inset)] border border-[var(--border-subtle)] rounded-xl p-3.5 space-y-1"
+                    >
+                      <h4 className="font-fell text-sm font-semibold text-[var(--accent-red-text)]">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </section>
             </>
           ) : (
@@ -306,7 +305,7 @@ export default function MethodologyModal({ isOpen, onClose }) {
             onClick={onClose}
             className="min-h-[44px] sm:min-h-[40px] px-5 py-2 font-fell text-sm font-semibold text-[var(--accent-gold-ink)] bg-[var(--accent-gold)] border border-[var(--accent-gold)] rounded-lg hover:bg-[var(--accent-gold-hover)] transition-colors"
           >
-            {isEn ? "Close Summary" : "Tutup Ringkasan"}
+            {isEn ? "Close" : "Tutup"}
           </button>
         </div>
       </div>
